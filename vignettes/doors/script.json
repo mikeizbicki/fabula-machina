@@ -1,0 +1,79 @@
+{
+    "scene": {
+        "type": "plain-background",
+        "background": "INT. HOUSE-LIVING ROOM - DAY"
+    },
+    "elements": [
+        {
+            "name": "DOOR",
+            "position": "stage-center",
+            "background": true,
+            "valid-actions": ["open", "close"]
+        },
+        {
+            "name": "WINDOW",
+            "position": "stage-right",
+            "background": true,
+            "valid-actions": ["open", "close"]
+        },
+        {
+            "name": "AARON",
+            "position": "left: DOOR"
+        }
+    ],
+    "events": [
+        {
+            "type": "dialogue",
+            "element": "AARON",
+            "text": "Hello.  My name is Aaron."
+        },
+        {
+            "type": "sound_effect",
+            "position": "above: DOOR",
+            "text": "knock. knock."
+        },
+        {
+            "type": "dialogue",
+            "element": "AARON",
+            "text": "Who is at the door?  I will open the door."
+        },
+        {
+            "type": "add_element",
+            "position": "behind: DOOR",
+            "element": "AURELIA"
+        },
+        {
+            "type": "action",
+            "subject": "AARON",
+            "object": "DOOR",
+            "action": "open"
+        },
+        {
+            "type": "dialogue",
+            "element": "AURELIA",
+            "text": "Hello Aaron.  My name is Aurelia."
+        },
+        {
+            "type": "dialogue",
+            "element": "AARON",
+            "text": "Hello Aurelia.  Please come in."
+        },
+        {
+            "type": "movement",
+            "element": "AURELIA",
+            "position": "left: AARON"
+        },
+        {
+            "type": "dialogue",
+            "element": "AARON",
+            "text": "Aurelia, the door is open.  Please close the door."
+        },
+        {
+            "type": "action",
+            "subject": "AURELIA",
+            "object": "DOOR",
+            "action": "close"
+        }
+    ]
+}
+
