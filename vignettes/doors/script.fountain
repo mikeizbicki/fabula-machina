@@ -14,7 +14,7 @@ Then the third knock will happen on a window and an owl will enter instead of a 
 INT. HOUSE-LIVING ROOM - DAY
 
 Aaron is alone in the living room.
-There is a door to the outside with windows on either side.
+There is a door to the outside with a window to the right.
 
 # PART 1: Setup
 
@@ -40,7 +40,7 @@ AARON
 Hello Aurelia.
 Please come in.
 
-Aurelia enters the house.
+Aurelia enters the house and moves next to AARON.
 
 AARON
 Aurelia, the door is open.
@@ -55,7 +55,7 @@ Thank you for closing the door.
 
 [[
 Isaac will follow the same pattern as Aurelia, using all the same words.
-This repition enforces the meaning of words,
+This repition reinforces the meaning of words,
 but there is some slight variance because Isaac is male and Aurelia female,
 and Hebrew verbs need different conjugations for male/female.
 ]]

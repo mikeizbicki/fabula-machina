@@ -1,2 +1,14 @@
 *.sw?
 tmp
+
+# Ignore everything
+*
+
+# Except for these files
+!.gitignore
+!*.json
+!*.json-schema
+!*.yml
+!*.fountain
+!*.md
+

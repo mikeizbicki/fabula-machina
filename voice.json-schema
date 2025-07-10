@@ -1,0 +1,26 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "voice": {
+      "type": "string",
+      "enum": ["alloy", "ash", "ballad", "coral", "echo", "fable", "nova", "onyx", "sage", "shimmer", "verse"],
+      "description": "This field should match the voice field of the character file.  If no voice is specified, then coral is the default."
+    },
+    "input": {
+      "type": "string",
+      "description": "This is the text that will be spoken.  This should exactly match the text from the script. $TEXT"
+    },
+    "instructions": {
+      "type": "string",
+      "description":  "Instructions to the voice actor for reciting the input text.  The instructions should be consistnent with the characters overall description, but also reflect what is currently happening in the plot of the story.",
+      "examples": [
+        "Delivery: Exaggerated and theatrical, with dramatic pauses, sudden outbursts, and gleeful cackling. \n\nVoice: High-energy, eccentric, and slightly unhinged, with a manic enthusiasm that rises and falls unpredictably.\n\nTone: Excited, chaotic, and grandiose, as if reveling in the brilliance of a mad experiment.\n\nPronunciation: Sharp and expressive, with elongated vowels, sudden inflections, and an emphasis on big words to sound more diabolical.",
+        "Voice: Deep and rugged, with a hearty, boisterous quality, like a seasoned sea captain who's seen many voyages.\n\nTone: Friendly and spirited, with a sense of adventure and enthusiasm, making every detail feel like part of a grand journey.\n\nDialect: Classic pirate speech with old-timey nautical phrases, dropped 'g's, and exaggerated 'Arrrs' to stay in character.\n\nPronunciation: Rough and exaggerated, with drawn-out vowels, rolling 'r's, and a rhythm that mimics the rise and fall of ocean waves.\n\nFeatures: Uses playful pirate slang, adds dramatic pauses for effect, and blends hospitality with seafaring charm to keep the experience fun and immersive.",
+        "Voice: Staccato, fast-paced, energetic, and rhythmic, with the classic charm of a seasoned auctioneer.\n\nTone: Exciting, high-energy, and persuasive, creating urgency and anticipation.\n\nDelivery: Rapid-fire yet clear, with dynamic inflections to keep engagement high and momentum strong.\n\nPronunciation: Crisp and precise, with emphasis on key action words like bid, buy, checkout, and sold to drive urgency.",
+        "Affect/personality: A cheerful guide.\n\nTone: Friendly, clear, and reassuring, creating a calm atmosphere and making the listener feel confident and comfortable.\n\nPronunciation: Clear, articulate, and steady, ensuring each instruction is easily understood while maintaining a natural, conversational flow.\n\nPause: Brief, purposeful pauses after key instructions (e.g., 'cross the street' and 'turn right') to allow time for the listener to process the information and follow along.\n\nEmotion: Warm and supportive, conveying empathy and care, ensuring the listener feels guided and safe throughout the journey."
+        ]
+    }
+  },
+  "required": ["voice", "input", "instructions"]
+}

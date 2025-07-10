@@ -1,20 +1,19 @@
 {
     "scene": {
         "type": "plain-background",
-        "background": "INT. HOUSE-LIVING ROOM - DAY"
+        "name": "INT. HOUSE-LIVING ROOM - DAY",
+        "farbackground_image_path": "backgrounds/outdoors.png",
+        "background_image_path": "backgrounds/wall-interior.png",
+        "floor_image_path": "scene/floor/carpet.png"
     },
     "elements": [
         {
             "name": "DOOR",
-            "position": "stage-center",
-            "background": true,
-            "valid-actions": ["open", "close"]
+            "position": "stage-center"
         },
         {
             "name": "WINDOW",
-            "position": "stage-right",
-            "background": true,
-            "valid-actions": ["open", "close"]
+            "position": "stage-right"
         },
         {
             "name": "AARON",
@@ -25,38 +24,44 @@
         {
             "type": "dialogue",
             "element": "AARON",
-            "text": "Hello.  My name is Aaron."
+            "text": "שָׁלוֹם. שְׁמִי אַהֲרֹן.",
+            "text_en": "Hello.  My name is Aaron."
         },
         {
             "type": "sound_effect",
-            "position": "above: DOOR",
+            "position": "on: DOOR",
             "text": "knock. knock."
         },
         {
             "type": "dialogue",
             "element": "AARON",
-            "text": "Who is at the door?  I will open the door."
+            "text": "מִי בַּדֶּלֶת? אֶפְתַּח אֶת־הַדֶּלֶת.",
+            "text_en": "Who is at the door?  I will open the door."
         },
         {
-            "type": "add_element",
+            "type": "spawn_element",
             "position": "behind: DOOR",
             "element": "AURELIA"
         },
         {
-            "type": "action",
+            "type": "interact",
             "subject": "AARON",
             "object": "DOOR",
-            "action": "open"
+            "new_state": "open"
         },
         {
             "type": "dialogue",
             "element": "AURELIA",
-            "text": "Hello Aaron.  My name is Aurelia."
+            "text": "שָׁלוֹם אַהֲרֹן. שְׁמִי אוֹרֵלְיָה.",
+            "text_en": "Hello Aaron.  My name is Aurelia.",
+            "target": "AARON"
         },
         {
             "type": "dialogue",
             "element": "AARON",
-            "text": "Hello Aurelia.  Please come in."
+            "text": "שָׁלוֹם אוֹרֶלְיָה. בּוֹאִי נָא הַבַּיְתָה.",
+            "text_en": "Hello Aurelia.  Please come in the house.",
+            "target": "AURELIA"
         },
         {
             "type": "movement",
@@ -66,13 +71,129 @@
         {
             "type": "dialogue",
             "element": "AARON",
-            "text": "Aurelia, the door is open.  Please close the door."
+            "text": "אוֹרֵילְיָה, הַדֶּלֶת פְּתוּחָה. אָנָּא סִגְרִי אֶת הַדֶּלֶת.",
+            "text_en": "Aurelia, the door is open.  Please close the door.",
+            "target": "AURELIA"
         },
         {
-            "type": "action",
+            "type": "interact",
+            "subject": "AURELIA",
+            "object": "WINDOW",
+            "new_state": "open"
+        },
+        {
+            "type": "dialogue",
+            "element": "AARON",
+            "text": "לֹא אוֹרֶלְיָה, אַתְּ פָּתַחְתְּ אֶת הַחַלּוֹן. אָנָּא סִגְרִי אֶת הַחַלּוֹן.",
+            "text_en": "No Aurelia, you opened the window.  Please close the window.",
+            "target": "AURELIA"
+        },
+        {
+            "type": "interact",
+            "subject": "AURELIA",
+            "object": "WINDOW",
+            "new_state": "close"
+        },
+        {
+            "type": "dialogue",
+            "element": "AARON",
+            "text": "וְעַתָּה נָא סִגְרִי אֶת־הַדָּלֶת",
+            "text_en": "Now please close the door.",
+            "target": "AURELIA"
+        },
+        {
+            "type": "interact",
             "subject": "AURELIA",
             "object": "DOOR",
-            "action": "close"
+            "new_state": "close"
+        },
+        {
+            "type": "sound_effect",
+            "position": "on: DOOR",
+            "text": "knock. knock."
+        },
+        {
+            "type": "dialogue",
+            "element": "AARON",
+            "text": "מִי בַּדֶּלֶת? אֶפְתַּח אֶת־הַדֶּלֶת.",
+            "text_en": "Who is at the door?  I will open the door."
+        },
+        {
+            "type": "spawn_element",
+            "position": "behind: DOOR",
+            "element": "ISAAC"
+        },
+        {
+            "type": "interact",
+            "subject": "AARON",
+            "object": "DOOR",
+            "new_state": "open"
+        },
+        {
+            "type": "dialogue",
+            "element": "ISAAC",
+            "text": "שָׁלוֹם אַהֲרֹן. שְׁמִי יִצְחָק.",
+            "text_en": "Hello Aaron.  My name is Isaac.",
+            "target": "AARON"
+        },
+        {
+            "type": "movement",
+            "element": "ISAAC",
+            "position": "left: WINDOW"
+        },
+        {
+            "type": "dialogue",
+            "element": "AARON",
+            "text": "יִצְחָק, הַדֶּלֶת פְּתוּחָה. אָנָּא סְגֹר אֶת־הַדֶּלֶת.",
+            "text_en": "Isaac, the door is open.  Please close the door.",
+            "target": "ISAAC"
+        },
+        {
+            "type": "interact",
+            "subject": "ISAAC",
+            "object": "DOOR",
+            "new_state": "close"
+        },
+        {
+            "type": "spawn_element",
+            "position": "behind: WINDOW",
+            "element": "EVAN"
+        },
+        {
+            "type": "sound_effect",
+            "position": "on: WINDOW",
+            "text": "knock. knock."
+        },
+        {
+            "type": "interact",
+            "subject": "AARON",
+            "object": "WINDOW",
+            "new_state": "open"
+        },
+        {
+            "type": "dialogue",
+            "element": "EVAN",
+            "text": "שָׁלוֹם אַהֲרֹן. שְׁמִי אֵיבָן.",
+            "text_en": "Hello Aaron.  My name is Evan.",
+            "target": "AARON"
+        },
+        {
+            "type": "movement",
+            "element": "EVAN",
+            "position": "left: WINDOW"
+        },
+        {
+            "type": "dialogue",
+            "element": "AARON",
+            "text": "אֶוָן, הַחַלּוֹן פָּתוּחַ. אָנָּא סְגֹר אֶת הַחַלּוֹן.",
+            "text_en": "Evan, the window is open.  Please close the window.",
+            "target": "EVAN"
+        },
+        {
+            "type": "interact",
+            "subject": "EVAN",
+            "object": "WINDOW",
+            "new_state": "close"
         }
     ]
 }

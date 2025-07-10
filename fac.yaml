@@ -1,130 +1,160 @@
-"vocab/$FILE.md":
-  prompt_file: vocab/$FILE.prompt
-  variables:
-    FILE: |
-      ls vocab | grep '\.prompt$' | sed 's/.prompt$//' | tr '\n' '\0'
-    NUM_WORDS:
-      echo 50
-
-"grammar/vignette.jsonl":
-  schema_file: grammar/vignette.json-schema
-  dependencies: |
-    about
-    characters/*/about.json
-
-"grammar/grammar.jsonl":
-  schema_file: grammar/grammar.json-schema
-
-"vignette_ideas.jsonl":
-  schema_file: vignette_ideas.json-schema
-  dependencies: |
-    about
-    characters/*/about.json
-    vocab/*.md
-
-"vignettes/$VIG.json":
-  schema_file: vignettes/vignette.json-schema
-  dependencies: |
-    about
-    characters/*/about.json
-    vignettes/$VIG.prompt
-  variables:
-    VIG: |
-      ls vocab | grep '\.prompt$' | sed 's/.prompt$//' | tr '\n' '\0'
-
-####################
-
-"$STORY/outline.json":
-  schema_file: prompts/outline.json-schema
-  dependencies: |
-    prompts/story_structures/freytag
-    about
-    $STORY/about
-    characters/*/about.json
-
-"$STORY/locations.json":
-  prompt_file: prompts/locations
-  dependencies: |
-    prompts/story_structures/freytag
-    about
-    $STORY/about
-    $STORY/outline.json
-    characters/*/about.json
-
-"$STORY/scenes/$LOCATION.png":
-  prompt_file: prompts/scene_png
-  filetype: image
-  dependencies: |
-    $STORY/locations.json
-  variables:
-    LOCATION: |
-      jq -r '.[].sublocations[].name' $STORY/locations.json | tr '\n' '\0'
-
-"$STORY/chapter$CHAPTER/vocab.md":
+"elements/$ELEMENT/sprites/$STATE.png":
   prompt:
-    Prepare the list of vocabulary to introduce in chapter $CHAPTER.
-    The vocabulary should be simple.
-    Young children should be able to understand the meaning of the vocab through context.
-    Whenever possible, restrict your vocabulary to only biblical hebrew provided in the 'hebrew/vocabulary.md' file, and introduce related terms at the same time.
-    Each chapter should introduce at most 10 new words.
-
-    Format the output in markdown tables, one table for each part of speech.
-    Do not provide transliterations, but do provide English glosses.
-
-    The text of the chapter is
-    $CHAPTER_TEXT
-  dependencies: |
-    about
-    hebrew/vocabulary.md
-    $STORY/about
+    <style>Draw in a cartoon style with bright colors and a dark outline.  Draw only the specified object and no other decorations; the background should be fully transparent.  You must draw the object looking directly face on; the front face should be perpendicular to the viewer and the side faces should not be visible (it is NOT an isometric view).</style>
+    <object>
+    $(jq -r '.description' "elements/$ELEMENT/sprite.json");
+    $(jq -r '.states[] | select(.name == "'$STATE'") | .description' "elements/$ELEMENT/sprite.json")
+    </object>
+  dependencies:
+    elements/$ELEMENT/sprite.json
   variables:
-    CHAPTER: |
-      jq -r 'range(0; .chapters | length)' $STORY/outline.json | tr '\n' '\0'
-    CHAPTER_TEXT: |
-      jq ".chapters[$CHAPTER]" $STORY/outline.json
+    ELEMENT: |
+      ls elements | tr '\n' '\0'
+    STATE: |
+      jq -r '.states[].name' "elements/$ELEMENT/sprite.json" | tr '\n' '\0'
 
-"$STORY/chapter$CHAPTER/chapter.json":
-  prompt_file: prompts/chapter
-  dependencies: |
-    about
-    $STORY/about
-    $STORY/outline.json
-    $STORY/locations.json
-    $STORY/chapter$CHAPTER/vocab.md
-    characters/*/about.json
+"scene/floor/$FLOOR.png":
+  prompt:
+    <instructions>
+    You are drawing the floor of a video game.
+    The art style is cartoonish with bright colors.
+    Use an isometric projection.
+    No walls, horizon, or other objects besides the floor are visible.
+    The floor should be from a very large room and have a wide-angle perspective.
+    Use a mild texture that doesn't draw attention.
+    </instructions>
+    <floor>
+    $(cat scene/floor/$FLOOR.json)
+    </floor>
+  dependencies:
+    scene/floor/$FLOOR.json
   variables:
-    CHAPTER: |
-      jq -r 'range(0; .chapters | length)' $STORY/outline.json | tr '\n' '\0'
-    CHAPTER_TEXT: |
-      jq ".chapters[$CHAPTER]" $STORY/outline.json
+    FLOOR: |
+      ls scene/floor/*.json | tr '\n' '\0'
 
-"$STORY/chapter$CHAPTER/section$SECTION/blocking.json":
-  prompt_file: prompts/blocking
-  dependencies: |
-    about
-    $STORY/about
-    $STORY/outline.json
-    $STORY/locations.json
-    characters/*/about.json
-    $STORY/chapter$CHAPTER/chapter.json
+"scene/background/$BACKGROUND.png":
+  prompt:
+    <instructions>
+    You are drawing the background of a side-scrolling video game.
+    Only draw the specified background, and do not include any unneeded flooring, decorations, or other objects.
+    The art style is cartoonish with bright colors.
+    Use a mild texture that doesn't draw attention.
+    </instructions>
+    <background>
+    $(cat scene/background/$BACKGROUND.json)
+    </background>
+  dependencies:
+    scene/background/$BACKGROUND.json
   variables:
-    CHAPTER: |
-      jq -r 'range(0; .chapters | length)' $STORY/outline.json | tr '\n' '\0'
-    CHAPTER_PATH: |
-      echo $STORY/chapter$CHAPTER/chapter.json
-    SECTION: |
-      jq -r 'range(0; .sections | length)' $STORY/chapter$CHAPTER/chapter.json | tr '\n' '\0'
-    PREV_SECTION: |
-      echo $(($(bc <<< "scale=0; $SECTION") - 1))
-    SECTION_TEXT: |
-      jq ".sections[$SECTION]" $STORY/chapter$CHAPTER/chapter.json
+    BACKGROUND: |
+      ls scene/background/*.json | tr '\n' '\0'
 
-"$STORY/text.md":
-  cmd: ./scripts/gen_markdown.py "$STORY/"
-  dependencies: |
-    $STORY/chapter$CHAPTER/chapter.json
+"elements/$ELEMENT/model_sheet.png":
+  prompt:
+    <instructions>
+    You are drawing the model sheet for a sprite for a video game.
+    You should draw only the specified sprite and no other objects; use a transparent background.
+    The art style is cartoonish with bright colors.
+    The perspective is side-scrolling.
+    Focus on making the sprite match the information in the sprite JSON,
+    and use the input images only as a reference.
+    Draw the following types of pictures
+    1. facing the viewer
+    2. facing away from the viewer
+    3. profile (facing right)
+    4. three-quarter (partially facing the audience, partially facing right))
+    </instructions>
+    <sprite>
+    $(cat elements/$ELEMENT/sprite.json)
+    </sprite>
+  dependencies:
+    elements/$ELEMENT/sprite.json
+  image_references:
+    elements/$ELEMENT/raw_images/*
+  image_quality: high
 
-"$STORY/text.html":
-  cmd: ./scripts/gen_html.sh "$STORY/text.md"
-  dependencies: |
-    $STORY/text.md
+"elements/$ELEMENT/sprites/$STATE.png":
+  prompt:
+    <instructions>
+    You are drawing a sprite for a video game.
+    You should draw only the specified sprite and no other objects.
+    You MUST use a transparent background.
+    The art style is cartoonish with bright colors.
+    The perspective is side-scrolling.
+    Use the input image as a model sheet to maintain consistency with the image you draw.
+    </instructions>
+    <sprite>
+    OVERALL DESCRIPTION
+    $(jq .description elements/$ELEMENT/sprite.json)
+
+    CURRENT STATE TO DRAW
+    $(jq '.states | .[] | select(.name=="'$STATE'") | .description' elements/$ELEMENT/sprite.json)
+
+    POSE
+    $(jq '.states | .[] | select(.name=="'$STATE'") | .pose' elements/$ELEMENT/sprite.json)
+    </sprite>
+  dependencies:
+    elements/$ELEMENT/sprite.json
+    elements/$ELEMENT/model_sheet.png
+  variables:
+    STATE:
+      jq -r '.states[].name' elements/$ELEMENT/sprite.json | tr '\n' '\0'
+  image_references:
+    elements/$ELEMENT/model_sheet.png
+  image_quality: medium
+  image_orientation: square
+
+"vignettes/$NAME/scene.json":
+  prompt:
+    The JSON schema below describes a series of commands used for an animation engine to render a scene. Your task is to convert the provided script (in fountain format) into JSON so that it can be animated.
+  schema_file: scene.json-schema
+  dependencies:
+    common.json-schema
+    vignettes/$NAME/script.fountain
+    scene/background/*.json
+    scene/floor/*.json
+    elements/*/sprite.json
+
+"vignettes/$NAME/script.json":
+  prompt:
+    The JSON schema below describes a series of commands used for an animation engine to render a scene. Your task is to convert the provided script (in fountain format) into JSON so that it can be animated. You must ensure that all dialogue is reproduced exactly in the provided JSON and that the sequence of provided commands accurately captures what is happening in the fountain script.
+  schema_file: script.json-schema
+  dependencies:
+    vignettes/$NAME/script.fountain
+    elements/*/sprite.json
+    scene/background/*.json
+    scene/floor/*.json
+
+"vignettes/$NAME/voices/$CHARACTER/$TEXT.json":
+  prompt: |
+    You are creating instructions for the voice actor of the character $CHARACTER in the script below. The text that should be acted out is
+    > $TEXT
+  schema_file: voice.json-schema
+  dependencies:
+    vignettes/$NAME/script.json
+    elements/$CHARACTER/sprite.json
+  variables:
+    NAME: |
+      ls vignettes | tr '\n' '\0'
+    CHARACTER: |
+      jq -r '.events | map(select(.type == "dialogue")) | map(.element) | unique | .[]' vignettes/$NAME/script.json | tr '\n' '\0'
+    TEXT: |
+      jq -r '.events | .[] | select(.type == "dialogue") | select(.element == "'$CHARACTER'") | .text' vignettes/$NAME/script.json | tr '\n' '\0'
+
+"vignettes/$NAME/voices/$CHARACTER/$TEXT.wav":
+  raw_data:
+    vignettes/$NAME/voices/$CHARACTER/$TEXT.json
+  dependencies:
+    vignettes/$NAME/voices/$CHARACTER/$TEXT.json
+  variables:
+    NAME: |
+      ls vignettes | tr '\n' '\0'
+    CHARACTER: |
+      jq -r '.events | map(select(.type == "dialogue")) | map(.element) | unique | .[]' vignettes/$NAME/script.json | tr '\n' '\0'
+    TEXT: |
+      jq -r '.events | .[] | select(.type == "dialogue") | select(.element == "'$CHARACTER'") | .text' vignettes/$NAME/script.json | tr '\n' '\0'
+
+"vignettes/$NAME/movie.mp4":
+  cmd: python3 -m FabulaMachina --working_folder="vignettes/$NAME"
+  dependencies:
+    vignettes/$NAME/voices/$CHARACTER/$TEXT.wav
