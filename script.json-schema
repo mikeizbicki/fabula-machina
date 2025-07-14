@@ -1,5 +1,6 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "This JSON schema describes commands used for an animation engine to render a scene. It should be automatically generated from a script (in fountain format) so that the script can be animated.",
   "type": "object",
   "required": ["scene", "elements", "events"],
   "$defs": {

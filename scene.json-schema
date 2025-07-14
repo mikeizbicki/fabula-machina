@@ -22,31 +22,9 @@
       ]
     },
     "asset": {
-      "oneOf": [
-        {
-          "type": "string",
-          "pattern": "^.+\\.json$",
-          "description": "Must match the full path of one of the provided JSON documents.  The document describes the content of the asset, which must match thematically with the scene."
-        },
-        {
-          "type": "object",
-          "properties": {
-            "cmd": {
-              "type": "string",
-              "const": "GENERATE NEW IMAGE"
-            },
-            "explanation": {
-              "type": "string",
-              "description": "A 1 sentence explanation for why existing assets cannot be used.  (e.g. there are no indoor backgrounds; there are no castle backgrounds; the existing backgrounds are not spooky)."
-            },
-            "prompt": {
-              "type": "string",
-              "description": "A 1-5 sentence description of the asset that needs to be generated.  The description should be sufficient for an artist to generate the asset and should provide explicit details that will ensure the artist generates an asset that will fit with the scene.  The description should not be grammatically formatted like instructions, however, and be written as if it is describing an already existing image."
-            }
-          },
-          "description": "If none of the provided image files are suitable for the scene, then provide this command to generate a new one."
-        }
-      ]
+      "type": "string",
+      "pattern": "^.+\\.json$",
+      "description": "Must match the full path of one of the provided JSON documents.  The document describes the content of the asset, which must match thematically with the scene."
     }
   },
   "properties": {

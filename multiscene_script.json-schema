@@ -1,0 +1,195 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "description": "This JSON schema describes commands used for an animation engine to render a scene. It should be automatically generated from a script (in fountain format) so that the script can be animated.",
+  "$defs": {
+    "asset": {
+      "oneOf": [
+        {
+          "type": "string",
+          "pattern": "^.+\\.png$",
+          "description": "This should be one of the files in scene/background/*.  But replace the `.json` with `.png`."
+        },
+        {
+          "type": "string",
+          "const": "GENERATE NEW IMAGE",
+          "description": "If none of the provided image files are suitable for the scene, then provide this command to generate a new one."
+        }
+      ]
+    },
+    "element": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$",
+      "description": "An element is a character or prop that will be used in the scene."
+    },
+    "position": {
+      "type": "string",
+      "description": "Specifies where the element will be located.",
+      "oneOf": [
+        {
+          "pattern": "^stage-(center|left|right)$",
+          "description": "This format specifies absolute positioning of elements. Absolute positioning is common for background objects, but can also be used on non-background objects. 'stage-center' should be used for the most important element of the scene that will have lots of interaction and remain the focus for most of the scene. 'stage-left' or 'stage-right' should be used for elements that will be used later in the scene or that set the visual mood."
+        },
+        {
+          "pattern": "^(left|right|above|below|behind|infront): [A-Z][A-Z0-9_]*$",
+          "description": "This format provides relative positioning of elements. The all-caps portion must refer to an element that has already been placed on the screen. (This implies that relative positioning cannot be used for the very first element, and that there can be no loops in the positioning graph.)  Relative positioning should be used when two elements will be doing something together (e.g. interact/dialogue/movement).  'left' and 'right' are the most common positions and are valid for any type of element; 'above' and 'below' should only be used for elements that should not be placed on the floor; 'behind' is useful for spawning an element behind an object so it will not be immediately visible; 'infront' will cause the element to potentially block another element and should only be used to either place very small elements in front of very large elements or when blocking an element from view is intentional."
+        }
+      ]
+    }
+  },
+  "type": "array",
+  "items": {
+    "type": "object",
+    "description": "Each item describes an individual scene.  The final animation will be created by appending each of these scenes together from the start to the end.  The rendering engine processes each scene item fully independently, and so if information needs to be transported between scenes, then appropriate commands must be provided here.",
+    "required": ["scene", "elements", "events"],
+    "properties": {
+      "scene": {
+        "type": "object",
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "static",
+                "description": "This is a static image that will be displayed as a background as the camera pans/zooms over the image.  It is a good choice for scenes that satisfy any of the following criteria: (1) there are no elements in the scene, (2) the dialogue is only a voiceover, (3) scenes at the beginning of a script that establish location, (4) images that require a lot of detail or custom animation that cannot be captured with the provided elements.  This should be considered the default scene type unless another scene type is clearly more suitable."
+              },
+              "title": {
+                "type": "string",
+                "description": "The title of the scene, as written in the fountain script."
+              },
+              "image_description": {
+                "type": "string",
+                "description": "A 3-5 sentence description of the scene.  An artist should be able to use this description to draw an appropriate image.  The description should be explicit about exactly what objects are in the picture, their relative locations to each other, and the overall mood of the picture.  The description should not mention the technique-level details (e.g. cartoon/photorealistic/crayon drawing) as these will be provided at a different level to ensure consistency between all scenes."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "required": ["type", "title", "wall", "outside", "floor"],
+            "properties": {
+              "type": {
+                "const": "simple-interior",
+                "description": "This is a 2D side-scrolling view of an indoor scene. It should be used for simple drawings where characters perform simple actions indoors. It should be used when there are 3+ elements in the scene."
+              },
+              "title": {
+                "type": "string",
+                "description": "The title of the scene, as written in the fountain script."
+              },
+              "wall": {
+                "$ref": "#/$defs/asset",
+                "description": "This is the wall that will be displayed behind the elements."
+              },
+              "outside": {
+                "$ref": "#/$defs/asset",
+                "description": "This image will appear behind the main background image through any transparencies (e.g. in a window).  It should be an outdoor scene."
+              },
+              "floor": {
+                "$ref": "#/$defs/asset",
+                "description": "This is the floor that the elements will be placed on."
+              }
+            }
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "const": "simple-exterior",
+                "description": "This is a 2D side-scrolling view of an outdoor scene.  It should be used for simple drawings where characters perform simple actions outdoors.  It should be used when there are 3+ elements in the scene."
+              },
+              "title": {
+                "type": "string",
+                "description": "The title of the scene, as written in the fountain script."
+              },
+              "background": {
+                "$ref": "#/$defs/asset",
+                "description": "This is the background image that will be displayed behind the elements."
+              }
+            }
+          }
+        ]
+      },
+      "elements": {
+        "type": "array",
+        "description": "A list of elements that will be present in the scene when the scene begins.  An element is a generic term for a character, prop, or anything else that might be on stage.  Only elements that strictly needed for the start of the scene should be included.  Elements that will appear later in the scene should use the 'spawn_element' event, and elements that are not relavent to the plot should not be included at all.",
+        "items": {
+          "type": "object",
+          "required": ["name", "position"],
+          "properties": {
+            "name": { "$ref": "#/$defs/element" },
+            "position": { "$ref": "#/$defs/position" }
+          }
+        }
+      },
+      "events": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "required": ["type"],
+          "oneOf": [
+            {
+              "properties": {
+                "type": {"const": "dialogue"},
+                "element": {"$ref": "#/$defs/element"},
+                "target": {
+                  "$ref": "#/$defs/element",
+                  "description": "Who the element is talking to.  If the element is talking to themselves/the audience/no one in particular, then this field should not be provided."
+                },
+                "text": {
+                  "type": "string",
+                  "description": "The text that will be spoken by the element.  This should exactly match spoken text from the fountain script file.  Multiple statements from the same character should not be split up into multiple events, but included in the same 'dialogue' event.  Any newlines should be replaced with spaces."
+                }
+              }
+            },
+            {
+              "properties": {
+                "type": {"const": "sound_effect"},
+                "text": {
+                  "type": "string",
+                  "description": "A one-word onomatopoeia of the sound effect"
+                }
+              }
+            },
+            {
+              "properties": {
+                "type": {"const": "spawn_element"},
+                "position": {
+                  "$ref": "#/$defs/position",
+                  "pattern": "^behind: [A-Z]+$"
+                  },
+                "element": { "$ref": "#/$defs/element" }
+              },
+              "description": "Elements that are not currently on the scene must be spawned before they can move/interact/speak.  Elements must be spawned with this event or listed in the 'elements' field at the start of the file in order to be on screen and perform any other actions.  Elements can only be spawned behind other elements in the 'closed' state."
+            },
+            {
+              "properties": {
+                "type": {"const": "interact"},
+                "subject": { "$ref": "#/$defs/element" },
+                "object": { "$ref": "#/$defs/element" },
+                "new_state": {
+                  "type": "string",
+                  "description": "The state of the object after the subject interacts with it."
+                }
+              },
+              "description": "The subject performs an action on the object, resulting in the object entering the new state."
+            },
+            {
+              "properties": {
+                "type": {"const": "movement"},
+                "element": {"$ref": "#/$defs/element"},
+                "position": {"$ref": "#/$defs/position"}
+              },
+              "description": "The element will move to the newly specified position.  This can happen because the script explicitly calls for movement, or because movement is naturally inferred.  The selected position should ensure that there is balance in the scene."
+            },
+            {
+              "properties": {
+                "type": {"const": "subscene"},
+                "subscene": {"$ref": "#/"}
+              },
+              "description": "This is useful when the camera temporarily moves to a new scene environment before going back to the original scene.  Using a subscene instead of a new scene ensures that the positioning of characters and other scene staging will remain the same before/after the transition."
+            }
+          ]
+        }
+      }
+    }
+  }
+}
+

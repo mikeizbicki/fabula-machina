@@ -28,9 +28,6 @@
     </floor>
   dependencies:
     scene/floor/$FLOOR.json
-  variables:
-    FLOOR: |
-      ls scene/floor/*.json | tr '\n' '\0'
 
 "scene/background/$BACKGROUND.png":
   prompt:
@@ -45,9 +42,6 @@
     </background>
   dependencies:
     scene/background/$BACKGROUND.json
-  variables:
-    BACKGROUND: |
-      ls scene/background/*.json | tr '\n' '\0'
 
 "elements/$ELEMENT/model_sheet.png":
   prompt:
@@ -115,15 +109,37 @@
     scene/floor/*.json
     elements/*/sprite.json
 
-"vignettes/$NAME/script.json":
-  prompt:
-    The JSON schema below describes a series of commands used for an animation engine to render a scene. Your task is to convert the provided script (in fountain format) into JSON so that it can be animated. You must ensure that all dialogue is reproduced exactly in the provided JSON and that the sequence of provided commands accurately captures what is happening in the fountain script.
+"vignettes/$NAME/script.jsonl":
+  model: openai/gpt-4.1-mini
+    #model: anthropic/claude-3-haiku-20240307
+  prompt: |
+    Convert the fountain script into the provided JSON schema. There should be exactly one JSON object per scene in the script, and they should be arranged chronologically.
   schema_file: script.json-schema
   dependencies:
     vignettes/$NAME/script.fountain
     elements/*/sprite.json
     scene/background/*.json
     scene/floor/*.json
+
+"vignettes/$NAME/script.json":
+  model: openai/gpt-4.1-mini
+    #model: anthropic/claude-3-haiku-20240307
+  prompt: Convert the fountain script into the provided JSON schema.
+  schema_file: multiscene_script.json-schema
+  dependencies:
+    vignettes/$NAME/script.fountain
+    elements/*/sprite.json
+    scene/background/*.json
+    scene/floor/*.json
+
+"vignettes/$NAME/scene-$SCENE.json":
+  cmd: |
+    jq ".[$SCENE]" vignettes/$NAME/script.json > "vignettes/$NAME/scene-$SCENE.json"
+  dependencies:
+    vignettes/$NAME/script.json
+  variables:
+    SCENE: |
+      jq -r 'range(0; . | length)' vignettes/$NAME/script.json | tr '\n' '\0'
 
 "vignettes/$NAME/voices/$CHARACTER/$TEXT.json":
   prompt: |
