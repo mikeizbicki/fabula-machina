@@ -1,27 +1,49 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
   "description": "This JSON schema describes commands used for an animation engine to render a scene. It should be automatically generated from a script (in fountain format) so that the script can be animated.",
-  "type": "object",
-  "required": ["scene", "elements", "events"],
   "$defs": {
-    "background": {
-      "oneOf": [
-        {
-          "type": "string",
-          "pattern": "^.+\\.png$",
-          "description": "This should be one of the files in scene/background/*.  But replace the `.json` with `.png`."
+    "asset": {
+      "type": "string",
+      "pattern": "^.+\\.png$",
+      "description": "This should be one of the files in scene/background/*.  But replace the `.json` with `.png`."
+    },
+    "camera_movement": {
+      "type": "object",
+      "properties": {
+        "type": {
+          "oneOf": [
+            {
+              "const": "pan",
+              "description": "This is the default camera movement.  It is used to transition viewer focus from the start object to the end object."
+            },
+            {
+              "const": "zoom-in",
+              "description": "Use this camera movement when the initial image has a lot of activity or other elements inside of it, but we want to focus the viewers attention on a single object.  The zoom-in makes the viewer excited to see what will happen to the object at the end_postion"
+            },
+            {
+              "const": "zoom-out",
+              "description": "Use this camera movement to emphasize the vastness of a scene.  This is good for widescreen shots of a countryside."
+            }
+          ]
         },
-        {
-          "type": "string",
-          "const": "GENERATE NEW IMAGE",
-          "description": "If none of the provided image files are suitable for the scene, then provide this command to generate a new one."
+        "start_position": {
+          "$ref": "#/$defs/camera_position",
+          "description": "This position must match the position of the object that is the focus of the beginning of the scene"
+        },
+        "end_position": {
+          "$ref": "#/$defs/camera_position",
+          "description": "This position must match the position of the object that is the focus of the end of the scene"
         }
-      ]
+      }
+    },
+    "camera_position": {
+      "type": "string",
+      "enum": ["top-left", "top-right", "bottom-left", "bottom-right", "center"]
     },
     "element": {
       "type": "string",
-      "pattern": "^[A-Z]+$",
-      "description": "An element is a character or prop that will be used in the scene."
+      "pattern": "^[A-Z][A-Z0-9_]*$",
+      "description": "An element is a character or prop that will be used in the scene. The element must correspond to one of the files named `elements/$ELEMENT/sprite.json`. If no suitable files exist, a new element file should be created."
     },
     "position": {
       "type": "string",
@@ -32,59 +54,103 @@
           "description": "This format specifies absolute positioning of elements. Absolute positioning is common for background objects, but can also be used on non-background objects. 'stage-center' should be used for the most important element of the scene that will have lots of interaction and remain the focus for most of the scene. 'stage-left' or 'stage-right' should be used for elements that will be used later in the scene or that set the visual mood."
         },
         {
-          "pattern": "^(left|right|above|below|behind|infront): [A-Z]+$",
+          "pattern": "^(left|right|above|below|behind|infront): [A-Z][A-Z0-9_]*$",
           "description": "This format provides relative positioning of elements. The all-caps portion must refer to an element that has already been placed on the screen. (This implies that relative positioning cannot be used for the very first element, and that there can be no loops in the positioning graph.)  Relative positioning should be used when two elements will be doing something together (e.g. interact/dialogue/movement).  'left' and 'right' are the most common positions and are valid for any type of element; 'above' and 'below' should only be used for elements that should not be placed on the floor; 'behind' is useful for spawning an element behind an object so it will not be immediately visible; 'infront' will cause the element to potentially block another element and should only be used to either place very small elements in front of very large elements or when blocking an element from view is intentional."
         }
       ]
     }
   },
+  "type": "object",
+  "description": "Each item describes an individual scene.  The final animation will be created by appending each of these scenes together from the start to the end.  The rendering engine processes each scene item fully independently, and so if information needs to be transported between scenes, then appropriate commands must be provided here.",
+  "required": ["events"],
   "properties": {
-    "scene": {
-      "type": "object",
-      "required": ["type", "name", "farbackground_image_path", "background_image_path", "floor_image_path"],
-      "properties": {
-        "type": {
-          "type": "string",
-          "enum": ["plain-background"],
-          "description": "The scene type controls the style used by the rendering engine.  Currently, only plain-background is supported, which is a 2d side-scrolling view."
-        },
-        "name": {
-          "type": "string",
-          "description": "The name of the scene."
-        },
-        "background_image_path": {
-          "$ref": "#/$defs/background",
-          "description": "This is the main background image for the scene.  The background selected must be thematically appropriate for the scene.  If the scene is indoors, the background must be indoors, and if the scene is outdoors, the background must be outdoors."
-        },
-        "farbackground_image_path": {
-          "$ref": "#/$defs/background",
-          "description": "This image will appear behind the main background image through any transparencies (e.g. in a window).  It should be an outdoor scene."
-        },
-        "floor_image_path": {
-          "type": "string",
-          "pattern": "^.+\\.png$",
-          "description": "This should be one of the files in scene/floor/*.  But replace the `.json` with `.png`. This image will appear below the background and farbackground and acts as the 'stage' that characters will be placed on."
-        }
-      }
-    },
-    "elements": {
-      "type": "array",
-      "description": "A list of elements that will be present in the scene when the scene begins.  An element is a generic term for a character, prop, or anything else that might be on stage.  Only elements that strictly needed for the start of the scene should be included.  Elements that will appear later in the scene should use the 'spawn_element' event, and elements that are not relavent to the plot should not be included at all.",
-      "items": {
-        "type": "object",
-        "required": ["name", "position"],
-        "properties": {
-          "name": { "$ref": "#/$defs/element" },
-          "position": { "$ref": "#/$defs/position" }
-        }
-      }
-    },
     "events": {
       "type": "array",
       "items": {
         "type": "object",
         "required": ["type"],
         "oneOf": [
+          {
+            "properties": {
+              "type": {"const": "reset_scene"},
+              "title": {
+                "type": "string",
+                "description": "The title of the scene, as written in the fountain script."
+              },
+              "scene_config": {
+                "type": "object",
+                "oneOf": [
+                  {
+                    "type": "object",
+                    "required": ["type", "filename", "image_description", "camera_movement"],
+                    "properties": {
+                      "type": {
+                        "const": "static",
+                        "description": "This is a static image that will be displayed as a background as the camera pans/zooms over the image.  It is a good choice for scenes that satisfy any of the following criteria: (1) there are no elements in the scene, (2) the dialogue is only a voiceover, (3) scenes at the beginning of a script that establish location, (4) images that require a lot of detail or custom animation that cannot be captured with the provided elements.  This should be considered the default scene type unless another scene type is clearly more suitable.  This scene type should not be chosen if there is more than 1 element in the scene."
+                      },
+                      "filename": {
+                        "type": "string",
+                        "description": "The name of the image file to generate. The name should start with the title of the scene, and then have 1-3 words from the 'image_description' and end in '.png'."
+                      },
+                      "image_description": {
+                        "type": "string",
+                        "description": "A 3-5 sentence description of the scene.  An artist should be able to use this description to draw an appropriate image.  The description should be explicit about exactly what objects are in the picture, their relative locations to each other, the overall mood of the picture, and when the picture is taking place.  Objects need to have locations specified explicitly as [top-left, top-right, bottom-left, bottom-right, or center] so that the camera can effectively move between objects.  Between 3-5 objects should be listed. The description should not mention the technique-level details (e.g. cartoon/photorealistic/crayon drawing) as these will be provided at a different level to ensure consistency between all scenes."
+                      },
+                      "camera_movement": {"$ref": "#/$defs/camera_movement"}
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "required": ["type", "wall", "outside", "floor"],
+                    "properties": {
+                      "type": {
+                        "const": "simple-interior",
+                        "description": "This is a 2D side-scrolling view of an indoor scene. It should be used for simple drawings where characters perform simple actions indoors. It should be used when there are 3+ elements in the scene."
+                      },
+                      "wall": {
+                        "$ref": "#/$defs/asset",
+                        "description": "This is the wall that will be displayed behind the elements."
+                      },
+                      "outside": {
+                        "$ref": "#/$defs/asset",
+                        "description": "This image will appear behind the main background image through any transparencies (e.g. in a window).  It should be an outdoor scene."
+                      },
+                      "floor": {
+                        "$ref": "#/$defs/asset",
+                        "description": "This is the floor that the elements will be placed on."
+                      }
+                    }
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "type": {
+                        "const": "simple-exterior",
+                        "description": "This is a 2D side-scrolling view of an outdoor scene.  It should be used for simple drawings where characters perform simple actions outdoors.  It should be used when there are 3+ elements in the scene."
+                      },
+                      "background": {
+                        "$ref": "#/$defs/asset",
+                        "description": "This is the background image that will be displayed behind the elements."
+                      }
+                    }
+                  }
+                ]
+              },
+              "element_positions": {
+                "type": "array",
+                "description": "A list of elements that will be present in the scene when the scene begins.  An element is a generic term for a character, prop, or anything else that might be on stage.  Only elements that strictly needed for the start of the scene should be included.  Elements that will appear later in the scene should use the 'spawn_element' event, and elements that are not relavent to the plot should not be included at all.",
+                "items": {
+                  "type": "object",
+                  "required": ["name", "position"],
+                  "properties": {
+                    "name": { "$ref": "#/$defs/element" },
+                    "position": { "$ref": "#/$defs/position" }
+                  }
+                }
+              }
+            },
+            "description": "This command initializes a scene. It must be called before any other command in the scene."
+          },
           {
             "properties": {
               "type": {"const": "dialogue"},
@@ -105,6 +171,11 @@
               "text": {
                 "type": "string",
                 "description": "A one-word onomatopoeia of the sound effect"
+              },
+              "position": {
+                "$ref": "#/$defs/position",
+                "pattern": "^infront: [A-Z][A-Z0-9_]*$",
+                "description": "The location of the sound. This location will be used for placing the sound correctly in 3d surround sound audio and for placing visual cues about the sound effect."
               }
             }
           },
@@ -113,11 +184,11 @@
               "type": {"const": "spawn_element"},
               "position": {
                 "$ref": "#/$defs/position",
-                "pattern": "^behind: [A-Z]+$"
+                "pattern": "^behind: [A-Z][A-Z0-9_]*$"
                 },
               "element": { "$ref": "#/$defs/element" }
             },
-            "description": "Elements that are not currently on the scene must be spawned before they can move/interact/speak.  Elements must be spawned with this event or listed in the 'elements' field at the start of the file in order to be on screen and perform any other actions.  Elements can only be spawned behind other elements in the 'closed' state."
+            "description": "Elements that are not currently on the scene must be spawned before they can move/interact/speak.  Elements must be spawned with this event or listed in the 'element_placements' field in the 'reset_scene' event in order to be on screen and perform any other actions.  Elements can only be spawned behind other elements in the 'closed' state."
           },
           {
             "properties": {
@@ -144,3 +215,4 @@
     }
   }
 }
+

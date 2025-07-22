@@ -1,0 +1,105 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Sprite",
+  "$defs": {
+    "view": {
+      "oneOf": [
+        {
+          "const": "front",
+          "description": "sprite facing directly toward the camera; for objects, the left/right sides are not visible"
+        },
+        {
+          "const": "profile",
+          "description": "the sprite is looking to the right; for characters, this should show only 1 eye/ear; for objects, this should show only the side and the front/back should not be visible"
+        },
+        {
+          "const": "three-quarter",
+          "description": "sprite facing slightly towards the camera and slightly to the right; for characters, both eyes should be visible, but only one ear; for objects, the front and one side should be visible"
+        },
+        {
+          "const": "back",
+          "description": "sprite facing directly away from the camera; for objects, the left/right sides are not visible"
+        }
+      ]
+    }
+  },
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_]*$"
+    },
+    "description": {
+      "type": "string",
+      "description": "A 1-5 sentence description of the sprite. This description will be used by animators to maintain consistency of the animation. The description should focus on the 'personality' of the sprite and how the viewers will respond to it emotionally."
+    },
+    "height": {
+      "type": "number",
+      "description": "The height in meters of the sprite. This height will be used to determine relative sizing by the rendering engine, so it is more important that the height generate good visuals than that the height be realistic. For example, a bug might have a height of 0.2 so that it is rendered large even though bugs are not 0.2 meters tall. A particularly scary/important bug might be 0.5 meters tall."
+    },
+    "alive": {
+      "type": "boolean",
+      "description": "Sprites that are alive will actively respond to what is happening in the scene."
+    },
+    "voice": {
+      "type": "object",
+      "properties": {
+        "model": {
+          "type": "string",
+          "enum": ["alloy", "ash", "ballad", "coral", "echo", "fable", "nova", "onyx", "sage", "shimmer", "verse"],
+          "description": "The name of the voice actor to use. The voice actor must match the gender of the character. The same voice model should not be used by two characters in the same script if possible."
+        },
+        "instructions": {
+          "type": "string",
+          "description": "A 1-2 sentence description of the character's voice suitable for a voice actor."
+        }
+      }
+    },
+    "y-offset": {
+      "type": "number",
+      "description": "Used by some background objects. Should only be generated manually."
+    },
+    "body_type": {
+      "oneOf": [
+        {
+          "const": "background",
+          "description": "Background objects cannot move and they do not block the movement of other objects. Visually, they will appear to be merged with the background wallpaper. Example: a window (the background object) that is in a wall (the background wallpaper)."
+        },
+        {
+          "const": "static",
+          "description": "Static objects cannot move but they do block the movement of other objects. Visually, they will appear in front of the background wallpaper. Large objects (like trees, sofas, or parked cars) are typically static."
+        },
+        {
+          "const": "dynamic",
+          "description": "Dynamic objects both move and block the movement of other objects. This is the most common type of object, and all characters and small props will be dynamic."
+        }
+      ]
+    },
+    "states": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "description": "A 1-3 sentence description of the state designed for an animator to be able to draw the state. The instructions should not repeat the sprite's overall description (which will also be provided), but focus on what is unique/different about this state in particular."
+          },
+          "view": {
+            "$ref": "#/$defs/camera_position",
+            "description": "The view information will also be given to the animator."
+          }
+        },
+        "required": ["name", "description"]
+      },
+      "description": "Each of the listed states here will be animated by an animator. The list should include all possible states that the sprite will enter during the scene. All sprites must have at least one state."
+    },
+    "default_state": {
+      "type": "string",
+      "description": "The name of one of the states above. This will be the default state of the sprite whenever no other state is specified."
+    }
+  },
+  "required": ["height", "description", "states", "body_type"]
+}

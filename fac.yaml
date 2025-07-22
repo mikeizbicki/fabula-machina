@@ -1,46 +1,15 @@
-"elements/$ELEMENT/sprites/$STATE.png":
-  prompt:
-    <style>Draw in a cartoon style with bright colors and a dark outline.  Draw only the specified object and no other decorations; the background should be fully transparent.  You must draw the object looking directly face on; the front face should be perpendicular to the viewer and the side faces should not be visible (it is NOT an isometric view).</style>
-    <object>
-    $(jq -r '.description' "elements/$ELEMENT/sprite.json");
-    $(jq -r '.states[] | select(.name == "'$STATE'") | .description' "elements/$ELEMENT/sprite.json")
-    </object>
-  dependencies:
-    elements/$ELEMENT/sprite.json
-  variables:
-    ELEMENT: |
-      ls elements | tr '\n' '\0'
-    STATE: |
-      jq -r '.states[].name' "elements/$ELEMENT/sprite.json" | tr '\n' '\0'
-
 "scene/floor/$FLOOR.png":
-  prompt:
-    <instructions>
-    You are drawing the floor of a video game.
-    The art style is cartoonish with bright colors.
-    Use an isometric projection.
-    No walls, horizon, or other objects besides the floor are visible.
-    The floor should be from a very large room and have a wide-angle perspective.
-    Use a mild texture that doesn't draw attention.
-    </instructions>
-    <floor>
-    $(cat scene/floor/$FLOOR.json)
-    </floor>
+  description:
+    A rendering of the floor in the file "scene/floor/$FLOOR.json". No walls, howizon, or other objects are visible besides the floor. The floor is drawn from an isometric, wide-angle perspective and uses a mild texture that does not draw attention.
   dependencies:
+    art_style.md
     scene/floor/$FLOOR.json
 
 "scene/background/$BACKGROUND.png":
-  prompt:
-    <instructions>
-    You are drawing the background of a side-scrolling video game.
-    Only draw the specified background, and do not include any unneeded flooring, decorations, or other objects.
-    The art style is cartoonish with bright colors.
-    Use a mild texture that doesn't draw attention.
-    </instructions>
-    <background>
-    $(cat scene/background/$BACKGROUND.json)
-    </background>
+  description:
+    The background of a side-scrolling video game. The background does not include any unneeded flooring, decorations, or other objects as these will be added later.
   dependencies:
+    art_style.md
     scene/background/$BACKGROUND.json
 
 "elements/$ELEMENT/model_sheet.png":
@@ -65,7 +34,23 @@
     elements/$ELEMENT/sprite.json
   image_references:
     elements/$ELEMENT/raw_images/*
-  image_quality: high
+  image_quality: medium
+  #image_quality: high
+
+"elements/$ELEMENT/sprites/$STATE.png":
+  prompt:
+    <style>Draw in a cartoon style with bright colors and a dark outline.  Draw only the specified object and no other decorations; the background should be fully transparent.  You must draw the object looking directly face on; the front face should be perpendicular to the viewer and the side faces should not be visible (it is NOT an isometric view).</style>
+    <object>
+    $(jq -r '.description' "elements/$ELEMENT/sprite.json");
+    $(jq -r '.states[] | select(.name == "'$STATE'") | .description' "elements/$ELEMENT/sprite.json")
+    </object>
+  dependencies:
+    elements/$ELEMENT/sprite.json
+  variables:
+    ELEMENT: |
+      ls elements | tr '\n' '\0'
+    STATE: |
+      jq -r '.states[].name' "elements/$ELEMENT/sprite.json" | tr '\n' '\0'
 
 "elements/$ELEMENT/sprites/$STATE.png":
   prompt:
@@ -76,6 +61,7 @@
     The art style is cartoonish with bright colors.
     The perspective is side-scrolling.
     Use the input image as a model sheet to maintain consistency with the image you draw.
+    You must use only colors from the original input image, and maintain as much consistency as possible.
     </instructions>
     <sprite>
     OVERALL DESCRIPTION
@@ -98,48 +84,58 @@
   image_quality: medium
   image_orientation: square
 
-"vignettes/$NAME/scene.json":
-  prompt:
-    The JSON schema below describes a series of commands used for an animation engine to render a scene. Your task is to convert the provided script (in fountain format) into JSON so that it can be animated.
-  schema_file: scene.json-schema
+"vignettes/$NAME/script.fountain":
+  model: openai/gpt-4.1
+  prompt: |
+    Generate a script file (in fountain format) for an animated short based on the file 'description.md'. The current animation assets are listed in the files 'elements/*/sprite.json'.  All character names should be in UPPERCASE with no spaces. If a space is really needed, then USE_UNDERSCORES_LIKE_THIS. Provide lots of information about scene visual descriptions and movement details, ensuring that the final script is reasonable to animate. Do not make explicit mention of any element states; a later pipeline pass will add those in.
   dependencies:
-    common.json-schema
-    vignettes/$NAME/script.fountain
-    scene/background/*.json
-    scene/floor/*.json
+    vignettes/$NAME/description.md
     elements/*/sprite.json
 
-"vignettes/$NAME/script.jsonl":
-  model: openai/gpt-4.1-mini
-    #model: anthropic/claude-3-haiku-20240307
-  prompt: |
-    Convert the fountain script into the provided JSON schema. There should be exactly one JSON object per scene in the script, and they should be arranged chronologically.
+"vignettes/$NAME/script.json":
+  model: openai/gpt-4.1
+    #model: openai/gpt-4.1-mini
+  #model: anthropic/claude-3-haiku-20240307
+  prompt: Convert the fountain script into the provided JSON schema.
   schema_file: script.json-schema
   dependencies:
     vignettes/$NAME/script.fountain
     elements/*/sprite.json
     scene/background/*.json
     scene/floor/*.json
+  tool_use:
+    elements/$ELEMENT/sprite.json
+    scene/background/$BACKGROUND.png
+    scene/floor/$FLOOR.png
 
-"vignettes/$NAME/script.json":
-  model: openai/gpt-4.1-mini
-    #model: anthropic/claude-3-haiku-20240307
-  prompt: Convert the fountain script into the provided JSON schema.
-  schema_file: multiscene_script.json-schema
+"vignettes/$NAME/elements.jsonl":
+  model: openai/gpt-4.1
+  prompt: |
+    Generate a description for each of the following elements in the script:
+    $(jq -r '[.. | .element? | select(type == "string")] | unique[]' vignettes/spawn-playroom/script.json | comm -23 - <(ls elements/))
+  schema_file: sprite.json-schema
   dependencies:
+    vignettes/$NAME/description.md
     vignettes/$NAME/script.fountain
+    vignettes/$NAME/script.json
     elements/*/sprite.json
-    scene/background/*.json
-    scene/floor/*.json
 
-"vignettes/$NAME/scene-$SCENE.json":
-  cmd: |
-    jq ".[$SCENE]" vignettes/$NAME/script.json > "vignettes/$NAME/scene-$SCENE.json"
+"vignettes/$NAME/static/$STATIC.png":
+  prompt:
+    <instructions>
+    You are drawing a static scene for use in an animation.
+    The art style is cartoonish with bright colors.
+    </instructions>
+    <scene>
+    $(jq -r '.events[] | select(.type == "reset_scene") | select(.scene_config.type == "static") | select(.scene_config.filename == "'"$STATIC"'") | .scene_config.image_description' vignettes/$NAME/script.json)
+    </scene>
   dependencies:
     vignettes/$NAME/script.json
   variables:
-    SCENE: |
-      jq -r 'range(0; . | length)' vignettes/$NAME/script.json | tr '\n' '\0'
+    NAME: |
+      ls vignettes | tr '\n' '\0'
+    STATIC: |
+      jq -r '.events[] | select(.type == "reset_scene") | select(.scene_config.type == "static") | .scene_config.filename' vignettes/$NAME/script.json | tr '\n' '\0'
 
 "vignettes/$NAME/voices/$CHARACTER/$TEXT.json":
   prompt: |
@@ -153,7 +149,7 @@
     NAME: |
       ls vignettes | tr '\n' '\0'
     CHARACTER: |
-      jq -r '.events | map(select(.type == "dialogue")) | map(.element) | unique | .[]' vignettes/$NAME/script.json | tr '\n' '\0'
+      jq -r '.events | map(select(.type == "dialogue")) | map(.element) | .[]' vignettes/$NAME/script.json | sort | uniq | tr '\n' '\0'
     TEXT: |
       jq -r '.events | .[] | select(.type == "dialogue") | select(.element == "'$CHARACTER'") | .text' vignettes/$NAME/script.json | tr '\n' '\0'
 
@@ -166,7 +162,7 @@
     NAME: |
       ls vignettes | tr '\n' '\0'
     CHARACTER: |
-      jq -r '.events | map(select(.type == "dialogue")) | map(.element) | unique | .[]' vignettes/$NAME/script.json | tr '\n' '\0'
+      jq -r '.events | map(select(.type == "dialogue")) | map(.element) | .[]' vignettes/$NAME/script.json | sort | uniq | tr '\n' '\0'
     TEXT: |
       jq -r '.events | .[] | select(.type == "dialogue") | select(.element == "'$CHARACTER'") | .text' vignettes/$NAME/script.json | tr '\n' '\0'
 
@@ -174,3 +170,4 @@
   cmd: python3 -m FabulaMachina --working_folder="vignettes/$NAME"
   dependencies:
     vignettes/$NAME/voices/$CHARACTER/$TEXT.wav
+    vignettes/$NAME/static/$STATIC.png
