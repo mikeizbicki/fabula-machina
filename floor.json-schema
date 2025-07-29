@@ -1,0 +1,19 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Floor",
+  "type": "object",
+  "properties": {
+    "location": {
+      "type": "string",
+      "enum": ["interior", "exterior"],
+      "description": "The type of scenes that can use this floor image."
+    },
+    "description": {
+      "type": "string",
+      "description": "A 1-5 sentence description of the image suitable for a graphic artist to draw the floor. The description should mention specific decorations that should be present, but should not mention any elements in the scene. (These will be added later at another stage of the rendering pipeline.) The description should set the mood for the image, but should not directly mention artistic style. (Style information will be provided separately.)"
+    }
+  },
+  "additionalProperties": false,
+  "required": ["location", "description"]
+}
+

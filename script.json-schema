@@ -1,11 +1,12 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
+  "name": "script",
   "description": "This JSON schema describes commands used for an animation engine to render a scene. It should be automatically generated from a script (in fountain format) so that the script can be animated.",
   "$defs": {
     "asset": {
       "type": "string",
       "pattern": "^.+\\.png$",
-      "description": "This should be one of the files in scene/background/*.  But replace the `.json` with `.png`."
+      "description": "This is the full path to a png file that will be used as the asset. If the file does not already exist, a new one will be created. It is better to create a new file than to reuse an existing file that does not match the scene."
     },
     "camera_movement": {
       "type": "object",
@@ -86,7 +87,7 @@
                     "properties": {
                       "type": {
                         "const": "static",
-                        "description": "This is a static image that will be displayed as a background as the camera pans/zooms over the image.  It is a good choice for scenes that satisfy any of the following criteria: (1) there are no elements in the scene, (2) the dialogue is only a voiceover, (3) scenes at the beginning of a script that establish location, (4) images that require a lot of detail or custom animation that cannot be captured with the provided elements.  This should be considered the default scene type unless another scene type is clearly more suitable.  This scene type should not be chosen if there is more than 1 element in the scene."
+                        "description": "This is a static image that will be displayed as a background as the camera pans/zooms over the image. This is a good scene type only for setting the stage for a new location. It should be followed by a standard interior or exterior scene."
                       },
                       "filename": {
                         "type": "string",
@@ -105,15 +106,15 @@
                     "properties": {
                       "type": {
                         "const": "simple-interior",
-                        "description": "This is a 2D side-scrolling view of an indoor scene. It should be used for simple drawings where characters perform simple actions indoors. It should be used when there are 3+ elements in the scene."
+                        "description": "This is a 2D side-scrolling view of an interior scene. It should be used in any interior scene that has >1 element."
                       },
                       "wall": {
                         "$ref": "#/$defs/asset",
-                        "description": "This is the wall that will be displayed behind the elements."
+                        "description": "This is the boundary of the scene that will be displayed behind the elements. It might be a literal wall (if inside a house); or if the scene is inside of a ship it would be the hull of the ship; or if the scene is inside of a desk drawer, it would be the wall of the drawer."
                       },
                       "outside": {
                         "$ref": "#/$defs/asset",
-                        "description": "This image will appear behind the main background image through any transparencies (e.g. in a window).  It should be an outdoor scene."
+                        "description": "This image will appear behind the main background image through any transparencies (e.g. in a window).  It should be an exterior scene."
                       },
                       "floor": {
                         "$ref": "#/$defs/asset",
@@ -126,7 +127,7 @@
                     "properties": {
                       "type": {
                         "const": "simple-exterior",
-                        "description": "This is a 2D side-scrolling view of an outdoor scene.  It should be used for simple drawings where characters perform simple actions outdoors.  It should be used when there are 3+ elements in the scene."
+                        "description": "This is a 2D side-scrolling view of an exterior scene.  It should be used in any exterior scene that has >1 element."
                       },
                       "background": {
                         "$ref": "#/$defs/asset",
