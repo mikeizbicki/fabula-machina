@@ -1,0 +1,12 @@
+{
+    "height": 1.2,
+    "default_state": "idle",
+    "description": "a red sofa armchair with no decorations",
+    "body_type": "static",
+    "states": [
+        { 
+            "idle": "nothing special is happening"
+        }
+    ]
+}
+

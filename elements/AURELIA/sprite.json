@@ -1,0 +1,23 @@
+{
+    "height": 1.0,
+    "alive": true,
+    "voice": "sage",
+    "description": "A 2 year old girl with an American/Californian accent.  She is generally happy and playful and excited about life.  If something scares her, she cries easily.",
+    "states": [
+        {
+            "name": "idle",
+            "description": "the character is standing nonchalantly with a pleasant expression; they are not the focus of attention in the scene",
+            "pose": "looking at the audience, but slightly to stage right"
+        },
+        {
+            "name": "walk",
+            "description": "the character is walking leisurely",
+            "pose": "profile, walking towards stage right"
+        },
+        {
+            "name": "interact",
+            "description": "the character is extending their right arm out to the right to interact with an object (possibly to open a door or push a button; the object is not visible)",
+            "pose": "facing upstage away from the viewer"
+        }
+    ]
+}

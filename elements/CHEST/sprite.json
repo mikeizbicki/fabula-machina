@@ -1,0 +1,19 @@
+{
+    "height": 0.5,
+    "default_state": "closed",
+    "description": "a wooden chest that can be used to store toys or treasure; the frame is metal and it has a classic treasure chest shape, although the contents are not visible",
+    "body_type": "static",
+    "states": [
+        { 
+            "name": "closed",
+            "description": "the lid is closed"
+        },
+        {
+            "name": "open",
+            "description": "the lid is open"
+        }
+    ]
+}
+
+
+

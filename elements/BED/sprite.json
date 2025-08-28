@@ -1,0 +1,19 @@
+{
+    "height": 2,
+    "default_state": "idle",
+    "description": "a simple bed with a wooden frame; it has a mattress, pillow and blankets; it is being viewed from the side, so all that is visible is a wooden frame post on the left and right, a wooden beam connecting the posts, and a rectanglular area for the mattrss/pillow/blanket ontop of the beam; the top of the mattress and the front/back of the frame are not visible",
+    "states": [
+        { 
+            "name": "idle",
+            "description": "the bed is made and ready to sleep in"
+        },
+        { 
+            "name": "broken",
+            "description": "the frame of the bed has been snapped in half at the middle, possibly from someone jumping on it two much; the middle sags down and lightly touches the floor, broken wood is visible and the bedding is in disarray"
+        }
+    ]
+}
+
+
+
+

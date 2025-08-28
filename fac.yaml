@@ -1,3 +1,8 @@
+"scene/floor/$FLOOR.json":
+  schema: floor.json-schema
+  variables:
+    FLOOR: for file in scene/floor/*.json; do basename "$file" .json; done
+
 "scene/floor/$FLOOR.png":
   description:
     A rendering of the floor in the file "scene/floor/$FLOOR.json". No walls, howizon, or other objects are visible besides the floor. The floor is drawn from an isometric, wide-angle perspective and uses a mild texture that does not draw attention.
@@ -7,6 +12,11 @@
   variables:
     FLOOR: for file in scene/floor/*.json; do basename "$file" .json; done
 
+"scene/background/$BACKGROUND.json":
+  schema: background.json-schema
+  variables:
+    BACKGROUND: for file in scene/background/*.json; do basename "$file" .json; done
+
 "scene/background/$BACKGROUND.png":
   description:
     The background of a side-scrolling video game. The background does not include any unneeded flooring, decorations, or other objects as these will be added later.
@@ -15,6 +25,12 @@
     scene/background/$BACKGROUND.json
   variables:
     BACKGROUND: for file in scene/background/*.json; do basename "$file" .json; done
+
+"elements/$ELEMENT/sprite.json":
+  schema: element.json-schema
+  variables:
+    ELEMENT:
+      ls elements
 
 "elements/$ELEMENT/model_sheet.png":
   description: |
@@ -29,25 +45,9 @@
   image_references:
     elements/$ELEMENT/raw_images/*
   image_quality: medium
-  #image_quality: high
-
-_disable: |
-  "elements/$ELEMENT/sprites/$STATE.png":
-  prompt:
-    <style>Draw in a cartoon style with bright colors and a dark outline.  Draw only the specified object and no other decorations; the background should be fully transparent.  You must draw the object looking directly face on; the front face should be perpendicular to the viewer and the side faces should not be visible (it is NOT an isometric view).</style>
-    <object>
-    $(jq -r '.description' "elements/$ELEMENT/sprite.json");
-    $(jq -r '.states[] | select(.name == "'$STATE'") | .description' "elements/$ELEMENT/sprite.json")
-    </object>
-  dependencies:
-    elements/$ELEMENT/sprite.json
-  image_references:
-    elements/$ELEMENT/model_sheet.png
   variables:
-    ELEMENT: |
+    ELEMENT:
       ls elements
-    STATE: |
-      jq -r '.states[].name' "elements/$ELEMENT/sprite.json"
 
 "elements/$ELEMENT/sprites/$STATE.png":
   description:
@@ -73,6 +73,8 @@ _disable: |
     elements/$ELEMENT/sprite.json
     elements/$ELEMENT/model_sheet.png
   variables:
+    ELEMENT:
+      ls elements
     STATE:
       jq -r '.states[].name' elements/$ELEMENT/sprite.json
   image_references:
@@ -85,8 +87,11 @@ _disable: |
   prompt: |
     Generate a script file (in fountain format) for an animated short based on the file 'description.md'. The current animation assets are listed in the files 'elements/*/sprite.json'.  All character names should be in UPPERCASE with no spaces. If a space is really needed, then USE_UNDERSCORES_LIKE_THIS. Provide lots of information about scene visual descriptions and movement details, ensuring that the final script is reasonable to animate. Do not make explicit mention of any element states; a later pipeline pass will add those in.
   dependencies:
-    vignettes/$NAME/description.md
-    elements/*/sprite.json
+    - vignettes/$NAME/description.md
+    - elements/$ELEMENT/sprite.json
+  variables:
+    #NAME:
+    #ls vignettes
 
 "vignettes/$NAME/script.json":
   model: openai/gpt-4.1-mini
@@ -95,9 +100,13 @@ _disable: |
   schema_file: script.json-schema
   dependencies:
     - vignettes/$NAME/script.fountain
-    - elements/*/sprite.json
-    - scene/background/*.json
-    - scene/floor/*.json
+    - target: elements/$ELEMENT/sprite.json
+      include: true
+    - target: scene/floor/$FLOOR.json
+      include: false
+    - target: scene/background/$BACKGROUND.json
+      include: false
+
       #postreqs:
       #- vignettes/$NAME/script.json--elements.jsonl
       #- vignettes/$NAME/script.json--backgrounds.jsonl
@@ -106,22 +115,23 @@ _disable: |
     NAME: ls vignettes
       #FLOOR: ls scene/floor
 
-"vignettes/$NAME/script.json--$TYPE.jsonl":
-  model: openai/gpt-4.1
-  prompt:
-    The main file "vignettes/$NAME/script.json" internally references the secondary files "elements/*/sprite.json". Unfortunately, the main file may reference secondary files that do not exist. For each secondary file that doesn't exist, create the appropriate JSON object.
-  schema_file: $TYPE.json-schema
-  dependencies:
-    vignettes/$NAME/description.md
-    vignettes/$NAME/script.fountain
-    vignettes/$NAME/script.json
-    elements/*/sprite.json
-  TMP_augment: True
-  variables:
-    TYPE: |
-      echo elements
-      echo backgrounds
-      echo floors
+_disable:
+  "vignettes/$NAME/script.json--$TYPE.jsonl":
+    model: openai/gpt-4.1
+    prompt:
+      The main file "vignettes/$NAME/script.json" internally references the secondary files "elements/*/sprite.json". Unfortunately, the main file may reference secondary files that do not exist. For each secondary file that doesn't exist, create the appropriate JSON object.
+    schema_file: $TYPE.json-schema
+    dependencies:
+      - vignettes/$NAME/description.md
+      - vignettes/$NAME/script.fountain
+      - vignettes/$NAME/script.json
+      - elements/$ELEMENT/sprite.json
+    TMP_augment: True
+    variables:
+      TYPE: |
+        echo elements
+        echo backgrounds
+        echo floors
 
 "vignettes/$NAME/script.json--$TYPE.jsonl--cp":
   cmd: |
@@ -140,56 +150,41 @@ _disable: |
       echo backgrounds
       echo floors
 
-_disable: |
-  "vignettes/$NAME/script.json--elements.jsonl":
-    model: openai/gpt-4.1
-    prompt:
-      The main file "vignettes/$NAME/script.json" internally references the secondary files "elements/*/sprite.json". Unfortunately, the main file may reference secondary files that do not exist. For each secondary file that doesn't exist, create the appropriate JSON object.
-    schema_file: element.json-schema
-    dependencies:
-      vignettes/$NAME/description.md
-      vignettes/$NAME/script.fountain
-      vignettes/$NAME/script.json
-      elements/*/sprite.json
-    TMP_augment: True
+"vignettes/$NAME/script.json--elements.jsonl":
+  model: openai/gpt-4.1
+  prompt:
+    The main file "vignettes/$NAME/script.json" internally references the secondary files "elements/*/sprite.json". Unfortunately, the main file may reference secondary files that do not exist. For each secondary file that doesn't exist, create the appropriate JSON object.
+  schema_file: element.json-schema
+  dependencies:
+    vignettes/$NAME/description.md
+    vignettes/$NAME/script.fountain
+    vignettes/$NAME/script.json
+    elements/*/sprite.json
+  TMP_augment: True
 
-  "vignettes/$NAME/script.json--backgrounds.jsonl":
-    model: openai/gpt-4.1-mini
-    prompt:
-      The main file "vignettes/$NAME/script.json" internally references the secondary files "scenebackground/*.json". Unfortunately, the main file may reference secondary files that do not exist. For each secondary file that doesn't exist, create the appropriate JSON object.
-    schema_file: background.json-schema
-    dependencies:
-      vignettes/$NAME/description.md
-      vignettes/$NAME/script.fountain
-      vignettes/$NAME/script.json
-      scene/background/*.json
-    TMP_augment: True
+"vignettes/$NAME/script.json--backgrounds.jsonl":
+  model: openai/gpt-4.1-mini
+  prompt:
+    The main file "vignettes/$NAME/script.json" internally references the secondary files "scenebackground/*.json". Unfortunately, the main file may reference secondary files that do not exist. For each secondary file that doesn't exist, create the appropriate JSON object.
+  schema_file: background.json-schema
+  dependencies:
+    vignettes/$NAME/description.md
+    vignettes/$NAME/script.fountain
+    vignettes/$NAME/script.json
+    scene/background/*.json
+  TMP_augment: True
 
-  "vignettes/$NAME/script.json--floors.jsonl":
-    model: openai/gpt-4.1-mini
-    prompt:
-      The main file "vignettes/$NAME/script.json" internally references the secondary files "scenefloor/*.json". Unfortunately, the main file may reference secondary files that do not exist. For each secondary file that doesn't exist, create the appropriate JSON object.
-    schema_file: floor.json-schema
-    dependencies:
-      - vignettes/$NAME/description.md
-      - vignettes/$NAME/script.fountain
-      - vignettes/$NAME/script.json
-      - scene/floor/*.json
-    TMP_augment: True
-
-_disable: |
-  "vignettes/$NAME/elements.jsonl":
-    model: openai/gpt-4.1
-    prompt: |
-      Generate a description for each of the following elements in the script:
-      $(jq -r '[.. | .element? | select(type == "string")] | unique[]' vignettes/spawn-playroom/script.json | comm -23 - <(ls elements/))
-    schema_file: element.json-schema
-    dependencies:
-      vignettes/$NAME/description.md
-      vignettes/$NAME/script.fountain
-      vignettes/$NAME/script.json
-      elements/*/sprite.json
-    TMP_augment: True
+"vignettes/$NAME/script.json--floors.jsonl":
+  model: openai/gpt-4.1-mini
+  prompt:
+    The main file "vignettes/$NAME/script.json" internally references the secondary files "scenefloor/*.json". Unfortunately, the main file may reference secondary files that do not exist. For each secondary file that doesn't exist, create the appropriate JSON object.
+  schema_file: floor.json-schema
+  dependencies:
+    - vignettes/$NAME/description.md
+    - vignettes/$NAME/script.fountain
+    - vignettes/$NAME/script.json
+    - scene/floor/$FLOOR.json
+  TMP_augment: True
 
 "vignettes/$NAME/static/$STATIC.png":
   prompt:
@@ -225,6 +220,7 @@ _disable: |
       jq -r '.events | .[] | select(.type == "dialogue") | select(.element == "'$CHARACTER'") | .text' vignettes/$NAME/script.json
 
 "vignettes/$NAME/voices/$CHARACTER/$TEXT.wav":
+  prompt:
   raw_data:
     vignettes/$NAME/voices/$CHARACTER/$TEXT.json
   dependencies:

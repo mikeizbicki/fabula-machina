@@ -1,0 +1,15 @@
+{
+    "scene": {
+        "type": "static",
+        "title": "EGYPT.",
+        "image_description": "A widescreen shot of Egypt showing the pyramids, the Nile river, and a large bustling city in the background. The scene captures the vast desert landscape with the iconic ancient structures and the vibrant life of the city under a clear sky."
+    },
+    "elements": [],
+    "events": [
+        {
+            "type": "dialogue",
+            "element": "OWL",
+            "text": "This is Egypt. Egypt is a large country in the desert."
+        }
+    ]
+}

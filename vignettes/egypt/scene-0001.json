@@ -1,0 +1,26 @@
+{
+    "scene": {
+        "type": "simple-interior",
+        "title": "INT. EGYPTIAN HOUSE. DAY.",
+        "wall": "egypt-house-wall.png",
+        "outside": "egypt-street.png",
+        "floor": "dirt.png"
+    },
+    "elements": [
+        {
+            "name": "PANDA",
+            "position": "stage-left"
+        },
+        {
+            "name": "OWL",
+            "position": "right: PANDA"
+        }
+    ],
+    "events": [
+        {
+            "type": "dialogue",
+            "element": "OWL",
+            "text": "This is my house. I live here with PANDA. We are slaves to the evil king BOWSER."
+        }
+    ]
+}

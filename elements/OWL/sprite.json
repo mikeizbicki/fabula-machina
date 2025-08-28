@@ -1,0 +1,27 @@
+{
+    "height": 0.6,
+    "alive": true,
+    "description": "a friendly barn owl",
+    "y-offset": 0.5,
+    "states": [
+        {
+            "name": "idle",
+            "description": "the character is standing nonchalantly with a pleasant expression; they are not the focus of attention in the scene",
+            "pose": "looking at the audience, but slightly to stage right"
+        },
+        {
+            "name": "fly1",
+            "description": "the character is flying leisurely",
+            "pose": "three-quarter profile, flying slightly towards stage right but also looking slightly at the audience; the wings are in an upward position"
+        },
+        {
+            "name": "fly2",
+            "description": "the character is flying leisurely",
+            "pose": "three-quarter profile, flying slightly towards stage right but also looking slightly at the audience; this should be the same as fly1 except the wings are in a downward flapping position"
+        }
+    ]
+}
+
+
+
+

@@ -1,0 +1,457 @@
+{
+  "events": [
+    {
+      "type": "reset_scene",
+      "title": "INT. HAUNTED HOUSE - LIVING ROOM – NIGHT",
+      "scene_config": {
+        "type": "simple-interior",
+        "wall": "scene/background/wall.png",
+        "outside": "GENERATE NEW IMAGE",
+        "floor": "scene/floor/wood.png"
+      },
+      "element_positions": [
+        {
+          "name": "SOFA",
+          "position": "stage-right"
+        },
+        {
+          "name": "DOOR",
+          "position": "stage-center"
+        },
+        {
+          "name": "WINDOW",
+          "position": "stage-left"
+        },
+        {
+          "name": "AARON",
+          "position": "right: SOFA"
+        },
+        {
+          "name": "AURELIA",
+          "position": "left: SOFA"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "target": "AURELIA",
+      "text": "Aurelia, do you think this house is really haunted?"
+    },
+    {
+      "type": "dialogue",
+      "element": "AURELIA",
+      "target": "AARON",
+      "text": "(grinning) I hope so! Maybe we’ll see a friendly ghost..."
+    },
+    {
+      "type": "sound_effect",
+      "text": "BOING",
+      "position": "infront: SOFA"
+    },
+    {
+      "type": "spawn_element",
+      "position": "behind: SOFA",
+      "element": "GHOST"
+    },
+    {
+      "type": "dialogue",
+      "element": "AURELIA",
+      "text": "(crying, flapping arms) Aaaaaaa!"
+    },
+    {
+      "type": "movement",
+      "element": "AARON",
+      "position": "stage-left"
+    },
+    {
+      "type": "movement",
+      "element": "AURELIA",
+      "position": "left: AARON"
+    },
+    {
+      "type": "movement",
+      "element": "GHOST",
+      "position": "right: AARON"
+    },
+    {
+      "type": "subscene",
+      "subscene": {
+        "events": [
+          {
+            "type": "reset_scene",
+            "title": "INT. HALLWAY – NIGHT",
+            "scene_config": {
+              "type": "simple-interior",
+              "wall": "scene/background/wall.png",
+              "outside": "GENERATE NEW IMAGE",
+              "floor": "scene/floor/wood.png"
+            },
+            "element_positions": [
+              {
+                "name": "KIDS",
+                "position": "stage-center"
+              },
+              {
+                "name": "GHOST",
+                "position": "right: KIDS"
+              },
+              {
+                "name": "WINDOW",
+                "position": "stage-left"
+              },
+              {
+                "name": "DOOR",
+                "position": "stage-right"
+              }
+            ]
+          },
+          {
+            "type": "sound_effect",
+            "text": "CREEEAK",
+            "position": "infront: FLOOR"
+          },
+          {
+            "type": "spawn_element",
+            "position": "behind: DOOR",
+            "element": "ISAAC"
+          },
+          {
+            "type": "dialogue",
+            "element": "ISAAC",
+            "text": "(grinning) Whoa! Race you!"
+          },
+          {
+            "type": "movement",
+            "element": "ISAAC",
+            "position": "left: KIDS"
+          },
+          {
+            "type": "spawn_element",
+            "position": "behind: KIDS",
+            "element": "KOALA"
+          },
+          {
+            "type": "movement",
+            "element": "KOALA",
+            "position": "left: ISAAC"
+          }
+        ]
+      }
+    },
+    {
+      "type": "subscene",
+      "subscene": {
+        "events": [
+          {
+            "type": "reset_scene",
+            "title": "INT. BEDROOM – NIGHT",
+            "scene_config": {
+              "type": "simple-interior",
+              "wall": "scene/background/wall.png",
+              "outside": "GENERATE NEW IMAGE",
+              "floor": "scene/floor/carpet.png"
+            },
+            "element_positions": [
+              {
+                "name": "PANDA",
+                "position": "stage-center"
+              },
+              {
+                "name": "BED",
+                "position": "behind: PANDA"
+              }
+            ]
+          },
+          {
+            "type": "movement",
+            "element": "KIDS",
+            "position": "stage-left"
+          },
+          {
+            "type": "movement",
+            "element": "KOALA",
+            "position": "left: KIDS"
+          },
+          {
+            "type": "movement",
+            "element": "PANDA",
+            "position": "stage-center"
+          },
+          {
+            "type": "movement",
+            "element": "GHOST",
+            "position": "right: KIDS"
+          },
+          {
+            "type": "interact",
+            "subject": "GHOST",
+            "object": "CHEST",
+            "new_state": "open"
+          },
+          {
+            "type": "sound_effect",
+            "text": "WHOMP",
+            "position": "infront: BED"
+          },
+          {
+            "type": "movement",
+            "element": "AURELIA",
+            "position": "behind: BED"
+          },
+          {
+            "type": "movement",
+            "element": "AARON",
+            "position": "infront: CHEST"
+          },
+          {
+            "type": "movement",
+            "element": "ISAAC",
+            "position": "behind: PANDA"
+          },
+          {
+            "type": "movement",
+            "element": "KOALA",
+            "position": "infront: BED"
+          },
+          {
+            "type": "movement",
+            "element": "GHOST",
+            "position": "left: BED"
+          },
+          {
+            "type": "interact",
+            "subject": "PANDA",
+            "object": "PILLOW",
+            "new_state": "covering"
+          },
+          {
+            "type": "sound_effect",
+            "text": "ACHOO",
+            "position": "infront: PANDA"
+          },
+          {
+            "type": "movement",
+            "element": "KIDS",
+            "position": "stage-right"
+          }
+        ]
+      }
+    },
+    {
+      "type": "subscene",
+      "subscene": {
+        "events": [
+          {
+            "type": "reset_scene",
+            "title": "INT. KITCHEN – NIGHT",
+            "scene_config": {
+              "type": "simple-interior",
+              "wall": "scene/background/wall.png",
+              "outside": "GENERATE NEW IMAGE",
+              "floor": "scene/floor/tile.png"
+            },
+            "element_positions": [
+              {
+                "name": "OWL",
+                "position": "stage-center"
+              }
+            ]
+          },
+          {
+            "type": "movement",
+            "element": "KIDS",
+            "position": "stage-left"
+          },
+          {
+            "type": "movement",
+            "element": "GHOST",
+            "position": "right: KIDS"
+          },
+          {
+            "type": "interact",
+            "subject": "AARON",
+            "object": "ROLLING_PIN",
+            "new_state": "on_floor"
+          },
+          {
+            "type": "sound_effect",
+            "text": "CRASH",
+            "position": "infront: PAN"
+          },
+          {
+            "type": "interact",
+            "subject": "PAN",
+            "object": "GHOST",
+            "new_state": "on_head"
+          },
+          {
+            "type": "movement",
+            "element": "ISAAC",
+            "position": "right: OWL"
+          },
+          {
+            "type": "movement",
+            "element": "KOALA",
+            "position": "left: OWL"
+          },
+          {
+            "type": "movement",
+            "element": "PANDA",
+            "position": "right: KOALA"
+          },
+          {
+            "type": "interact",
+            "subject": "OWL",
+            "object": "AIR",
+            "new_state": "fly"
+          }
+        ]
+      }
+    },
+    {
+      "type": "subscene",
+      "subscene": {
+        "events": [
+          {
+            "type": "reset_scene",
+            "title": "INT. HALLWAY (LOOP MOTION) – NIGHT",
+            "scene_config": {
+              "type": "simple-interior",
+              "wall": "scene/background/wall.png",
+              "outside": "GENERATE NEW IMAGE",
+              "floor": "scene/floor/wood.png"
+            },
+            "element_positions": [
+              {
+                "name": "STUDY_DOOR",
+                "position": "stage-left"
+              },
+              {
+                "name": "STORAGE_DOOR",
+                "position": "stage-center"
+              },
+              {
+                "name": "BATHROOM_DOOR",
+                "position": "stage-right"
+              }
+            ]
+          },
+          {
+            "type": "movement",
+            "element": "KIDS",
+            "position": "right: STORAGE_DOOR"
+          },
+          {
+            "type": "movement",
+            "element": "GHOST",
+            "position": "left: BATHROOM_DOOR"
+          },
+          {
+            "type": "spawn_element",
+            "position": "behind: STORAGE_DOOR",
+            "element": "KOOPA1"
+          },
+          {
+            "type": "movement",
+            "element": "KOOPA1",
+            "position": "stage-center"
+          },
+          {
+            "type": "spawn_element",
+            "position": "behind: STUDY_DOOR",
+            "element": "KOOPA2"
+          },
+          {
+            "type": "movement",
+            "element": "KOOPA2",
+            "position": "left: KOOPA1"
+          },
+          {
+            "type": "movement",
+            "element": "KOALA",
+            "position": "right: KOOPA2"
+          },
+          {
+            "type": "movement",
+            "element": "PANDA",
+            "position": "left: KOALA"
+          }
+        ]
+      }
+    },
+    {
+      "type": "subscene",
+      "subscene": {
+        "events": [
+          {
+            "type": "reset_scene",
+            "title": "FINAL ROOM – NIGHT",
+            "scene_config": {
+              "type": "simple-interior",
+              "wall": "scene/background/wall.png",
+              "outside": "GENERATE NEW IMAGE",
+              "floor": "scene/floor/wood.png"
+            },
+            "element_positions": [
+              {
+                "name": "SLIDING_DOOR",
+                "position": "stage-left"
+              },
+              {
+                "name": "MOON",
+                "position": "stage-right"
+              }
+            ]
+          },
+          {
+            "type": "movement",
+            "element": "KIDS",
+            "position": "stage-center"
+          },
+          {
+            "type": "movement",
+            "element": "GHOST",
+            "position": "right: KIDS"
+          },
+          {
+            "type": "interact",
+            "subject": "GHOST",
+            "object": "COSTUME",
+            "new_state": "off"
+          },
+          {
+            "type": "spawn_element",
+            "position": "behind: GHOST",
+            "element": "EVAN"
+          },
+          {
+            "type": "dialogue",
+            "element": "EVAN",
+            "text": "(cheerfully, confident) Gotcha!"
+          },
+          {
+            "type": "sound_effect",
+            "text": "LAUGH",
+            "position": "infront: KIDS"
+          },
+          {
+            "type": "movement",
+            "element": "KOALA",
+            "position": "stage-left"
+          },
+          {
+            "type": "movement",
+            "element": "PANDA",
+            "position": "center"
+          },
+          {
+            "type": "movement",
+            "element": "OWL",
+            "position": "above: MOON"
+          }
+        ]
+      }
+    }
+  ]
+}

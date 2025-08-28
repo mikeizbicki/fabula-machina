@@ -1,0 +1,200 @@
+{
+  "events": [
+    {
+      "type": "reset_scene",
+      "title": "INT. HOUSE-LIVING ROOM - DAY",
+      "scene_config": {
+        "type": "simple-interior",
+        "wall": "scene/background/wall.png",
+        "outside": "scene/background/field.png",
+        "floor": "scene/floor/carpet.png"
+      },
+      "element_positions": [
+        {
+          "name": "AARON",
+          "position": "stage-center"
+        },
+        {
+          "name": "DOOR",
+          "position": "stage-left"
+        },
+        {
+          "name": "WINDOW",
+          "position": "right: DOOR"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "text": "שָׁלוֹם. שְׁמִי אַהֲרֹן."
+    },
+    {
+      "type": "sound_effect",
+      "text": "נַק-נַק",
+      "position": "on: DOOR"
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "text": "מִי בַּדֶּלֶת? אֲנִי אֶפְתַּח אֶת הַדֶּלֶת."
+    },
+    {
+      "type": "interact",
+      "subject": "AARON",
+      "object": "DOOR",
+      "new_state": "open"
+    },
+    {
+      "type": "spawn_element",
+      "position": "behind: DOOR",
+      "element": "AURELIA"
+    },
+    {
+      "type": "movement",
+      "element": "AURELIA",
+      "position": "left: AARON"
+    },
+    {
+      "type": "dialogue",
+      "element": "AURELIA",
+      "text": "שָׁלוֹם אַהֲרֹן. שְׁמִי אוֹרֶלְיָה."
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "target": "AURELIA",
+      "text": "שָׁלוֹם אוֹרֶלְיָה. בּוֹאִי בְּבַקָּשָׁה."
+    },
+    {
+      "type": "movement",
+      "element": "AURELIA",
+      "position": "right: AARON"
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "target": "AURELIA",
+      "text": "אוֹרֶלְיָה, הַדֶּלֶת פְּתוּחָה. סִגְרִי אֶת הַדֶּלֶת בְּבַקָּשָׁה."
+    },
+    {
+      "type": "interact",
+      "subject": "AURELIA",
+      "object": "DOOR",
+      "new_state": "closed"
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "text": "תּוֹדָה עַל סְגִירַת הַדֶּלֶת."
+    },
+    {
+      "type": "sound_effect",
+      "text": "נַק-נַק",
+      "position": "on: DOOR"
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "text": "מִישֶׁהוּ אַחֵר בַּדֶּלֶת. אוֹרֶלְיָה, פִּתְחִי אֶת הַדֶּלֶת בְּבַקָּשָׁה."
+    },
+    {
+      "type": "interact",
+      "subject": "AURELIA",
+      "object": "DOOR",
+      "new_state": "open"
+    },
+    {
+      "type": "spawn_element",
+      "position": "behind: DOOR",
+      "element": "ISAAC"
+    },
+    {
+      "type": "dialogue",
+      "element": "AURELIA",
+      "target": "ISAAC",
+      "text": "שָׁלוֹם יִצְחָק. בּוֹא בְּבַקָּשָׁה."
+    },
+    {
+      "type": "movement",
+      "element": "ISAAC",
+      "position": "right: AURELIA"
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "target": "ISAAC",
+      "text": "יִצְחָק, הַדֶּלֶת פְּתוּחָה. סְגֹר אֶת הַדֶּלֶת בְּבַקָּשָׁה."
+    },
+    {
+      "type": "interact",
+      "subject": "ISAAC",
+      "object": "DOOR",
+      "new_state": "closed"
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "text": "תּוֹדָה עַל סְגִירַת הַדֶּלֶת."
+    },
+    {
+      "type": "sound_effect",
+      "text": "נַק-נַק",
+      "position": "on: WINDOW"
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "text": "מָה?! מִישֶׁהוּ בַּחַלּוֹן! יִצְחָק, פְּתַח אֶת הַחַלּוֹן בְּבַקָּשָׁה."
+    },
+    {
+      "type": "interact",
+      "subject": "ISAAC",
+      "object": "WINDOW",
+      "new_state": "open"
+    },
+    {
+      "type": "spawn_element",
+      "position": "behind: WINDOW",
+      "element": "OWL"
+    },
+    {
+      "type": "dialogue",
+      "element": "ISAAC",
+      "text": "מָה אַתָּה?"
+    },
+    {
+      "type": "dialogue",
+      "element": "OWL",
+      "text": "אֲנִי יַנְשׁוּף."
+    },
+    {
+      "type": "dialogue",
+      "element": "ISAAC",
+      "target": "OWL",
+      "text": "שָׁלוֹם יַנְשׁוּף. בּוֹא בְּבַקָּשָׁה."
+    },
+    {
+      "type": "movement",
+      "element": "OWL",
+      "position": "right: ISAAC"
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "target": "OWL",
+      "text": "יַנְשׁוּף, הַחַלּוֹן פָּתוּחַ. סְגֹר אֶת הַחַלּוֹן בְּבַקָּשָׁה."
+    },
+    {
+      "type": "interact",
+      "subject": "OWL",
+      "object": "WINDOW",
+      "new_state": "closed"
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "text": "תּוֹדָה עַל סְגִירַת הַחַלּוֹן."
+    }
+  ]
+}

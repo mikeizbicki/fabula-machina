@@ -1,0 +1,24 @@
+{
+  "type": "plain-background",
+  "farbackground": "scene/background/countryside.json",
+  "background": {
+    "cmd": "GENERATE NEW IMAGE",
+    "explanation": "Existing indoor backgrounds do not match the typical cozy suburban house living room described; none include a door to outside with a window to the right.",
+    "prompt": "An indoor living room background in a suburban house, daytime lighting, featuring a wall with a door to the outside centered left and a window to the right. The wall is plain and light colored, no decorations, no furniture visible. The door and window frames are moderately detailed but simple, consistent with a cozy but modern family home."
+  },
+  "floor": "scene/floor/carpet.json",
+  "elements": [
+    {
+      "name": "AARON",
+      "position": "stage-left"
+    },
+    {
+      "name": "DOOR",
+      "position": "stage-center"
+    },
+    {
+      "name": "WINDOW",
+      "position": "right: DOOR"
+    }
+  ]
+}

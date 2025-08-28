@@ -1,0 +1,18 @@
+{
+    "height": 2,
+    "default_state": "closed",
+    "description": "a sliding glass door as found in a typical suburban house; the glass is always drawn with a smoked off-white color and not transparency so that it looks like glass and nothing will be visible behind the glass",
+    "background": true,
+    "states": [
+        { 
+            "name": "closed",
+            "description": "the door is closed; nothing is visible through the glass"
+        },
+        {
+            "name": "open",
+            "description": "the door is open, and inside the door is only transparency (so that objects that will be placed after image generation will be seen on the other side)"
+        }
+    ]
+}
+
+

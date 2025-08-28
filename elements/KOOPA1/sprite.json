@@ -1,0 +1,21 @@
+{
+    "height": 1.5,
+    "alive": true,
+    "description": "mean turtle walking on two legs; he has a green shell and wears a green helmet",
+    "states": [
+        {
+            "name": "idle",
+            "description": "the character is standing nonchalantly with a mean expression; they are not the focus of attention in the scene",
+            "pose": "looking at the audience, but slightly to stage right"
+        },
+        {
+            "name": "walk",
+            "description": "the character is walking leisurely",
+            "pose": "three-quarter profile, facing slightly towards stage right but also looking slightly at the audience"
+        }
+    ]
+}
+
+
+
+

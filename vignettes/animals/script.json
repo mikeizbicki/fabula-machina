@@ -1,0 +1,52 @@
+{
+    "scene": {
+        "type": "plain-background",
+        "name": "INT. HOUSE-LIVING ROOM - DAY",
+        "farbackground_image_path": "backgrounds/outdoors.png",
+        "background_image_path": "backgrounds/wall-interior.png",
+        "floor_image_path": "scene/floor/carpet.png"
+    },
+    "elements": [
+        {
+            "name": "WINDOW",
+            "position": "stage-right"
+        },
+        {
+            "name": "DOOR",
+            "position": "stage-center"
+        },
+        {
+            "name": "PANDA",
+            "position": "left: DOOR"
+        }
+    ],
+    "events": [
+        {
+            "type": "dialogue",
+            "element": "PANDA",
+            "text": "I am panda!"
+        },
+        {
+            "type": "spawn_element",
+            "position": "behind: DOOR",
+            "element": "ISAAC"
+        },
+        {
+            "type": "interact",
+            "subject": "PANDA",
+            "object": "DOOR",
+            "new_state": "open"
+        },
+        {
+            "type": "dialogue",
+            "element": "ISAAC",
+            "text": "Hello Panda, I am Isaac"
+        },
+        {
+            "type": "movement",
+            "element": "ISAAC",
+            "position": "left: PANDA"
+        }
+    ]
+}
+

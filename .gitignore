@@ -1,10 +1,14 @@
-*.sw?
-tmp
-
 # Ignore everything
 *
 
-# Except for these files
+# But allow directories to be traveresed
+!*/
+
+# Now ignore all swap files and tmp folder
+*.sw?
+tmp
+
+# Don't ignore the following files
 !.gitignore
 !*.json
 !*.json-schema

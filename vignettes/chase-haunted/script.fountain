@@ -1,0 +1,102 @@
+Title: CHASE SCENE IN A HAUNTED HOUSE
+Format: Animated Short
+Duration: 3 Minutes
+
+FADE IN:
+
+INT. HAUNTED HOUSE - LIVING ROOM – NIGHT
+
+The shadowy, dusty living room is bathed in bluish moonlight. Wisps of fog curl across the wooden floor. Faded wallpaper peels on the walls. A red SOFA (stage right) faces an old, creaking DOOR (upstage). A large WINDOW (stage left) is shut tight.
+
+AARON (age 3, excitable, small) stands near a SOFA, fidgeting with a block. AURELIA (age 2, joyful, petite) twirls in circles, giggling softly to herself.
+
+                  AARON
+         Aurelia, do you think this house is really haunted?
+
+                  AURELIA
+         (grinning)
+         I hope so! Maybe we’ll see a friendly ghost...
+
+A thick, eerie silence. 
+
+Suddenly, a GHOST (not detailed in assets – suggest a floating white sheet-like shape with glowing eyes) rises up from behind the SOFA, arms outstretched. Comedic sound stinger.
+
+AARON and AURELIA freeze, eyes wide, mouths agape. Their hair stands on end.
+
+The GHOST makes a silly face, tongue out. It waggles “fingers.” AURLEIA bursts into panicked tears.
+
+                  AURELIA
+         (crying, flapping arms)
+         Aaaaaaa!
+
+AARON grabs AURELIA’S hand and pulls her. They bolt from the SOFA (both enter walk state), scampering across the living room as the GHOST gives chase (exaggerated floating pursuit, arms flailing).
+
+MONTAGE – CHASE THROUGH HAUNTED HOUSE
+
+A) INT. HALLWAY – NIGHT
+
+Moonlight slants in through a dusty WINDOW. The KIDS sprint by, the GHOST in hot pursuit. The floorboards creak under their feet (AARON and AURELIA run—animated by rapidly swapping walk states).
+
+At a corner, ISAAC (age 4, wild) pokes his head out of a DOOR at the end of the hallway.
+
+                  ISAAC
+         (grinning)
+         Whoa! Race you!
+
+ISAAC hops out, joining the chase with fearless enthusiasm. All three kids, followed by the GHOST, speed down the hall, bumping into a sleepy KOALA. KOALA blinks, wobbles drowsily, and is unknowingly swept along in the stampede.
+
+B) INT. BEDROOM – NIGHT
+
+A PANDA snoozes peacefully atop a simple wooden BED.
+
+The KIDS and KOALA dash in, PANDA startled awake, falls out of bed with a WHOMP. The GHOST swoops inside, overshoots, and crashes through the CHEST at the foot of the BED. The CHEST pops open, shooting out blocks and toys in a comedic explosion (CHEST switches to open state).
+
+The kids scramble—AURELIA attempts to hide under the blankets; feet stick out. AARON climbs inside the open CHEST (lid falls on his head, making for a funny, muffled yelp). ISAAC hides behind the PANDA, who tries (unsuccessfully) to blend in by pulling a pillow over its head. KOALA yawns, climbs into the BED, curls up, and promptly falls asleep again.
+
+The GHOST floats over, confused, searching for its quarry. It looks under the BED – only to be startled by the snoring KOALA. PANDA sneezes and the pillow flies into the GHOST’S “face,” momentarily blinding it; the kids and animals take the chance to bolt from the room.
+
+C) INT. KITCHEN – NIGHT
+
+Tiles are slick and shiny. In the middle, an OWL perches on the counter, preening. The kids dash through, slipping and sliding. AARON grabs a rolling pin for defense, only for it to slip out, spinning across the floor—a banana peel comedy moment.
+
+The GHOST, floating fast, is unable to stop in time and comes CRASHING into an upturned PAN, which flips onto its head, causing the GHOST to stagger about “blind” and woozy. ISAAC gives a triumphant jump and high-fives the OWL, who takes off, wings flapping ("fly1", then "fly2").
+
+The KIDS, PANDA, and KOALA duck under a kitchen table. The GHOST removes the pan, peeks around, and does a double-take: the “hidden” kids are extremely obvious—the KOALA snores thunderously, the PANDA’s bottom is sticking out, and AARON is “disguised” with a teacup on his head.
+
+D) INT. HALLWAY (LOOP MOTION) – NIGHT
+
+In classic Scooby-Doo fashion, the action breaks into a fast-paced back-and-forth through multiple doors—each labeled vividly (“STUDY,” “STORAGE,” “BATHROOM”). Kids, animals, and GHOST pop in and out, sometimes impossibly switching places.
+
+One door opens and KOOPA1 (mean turtle with green shell and helmet) walks through, adjusting his helmet, confused at the commotion (walk state). He is followed by KOOPA2 (red shell and helmet), who sidesteps a flying GHOST, shrugs, and continues nightclub-style walking.
+
+Amidst the chaos, the KIDS tumble into a SOFA ARMCHAIR for cover. The KOALAs nonchalantly walk past, both turtles now ignoring the madness.
+
+E) FINAL ROOM – NIGHT
+
+Our crew bursts through a SLIDING_DOOR into a final room—the haunted house’s old back porch.
+
+The GHOST floats out behind them, arms up in horror-movie-style—but as it steps outside, moonlight reveals its true form: a friendly, smiling “costume ghost” (the sheet falls away, revealing it was just EVAN in disguise, grinning).
+
+                  EVAN
+         (cheerfully, confident)
+         Gotcha!
+
+The kids collapse in laughter (and relief). KOALA finally wakes up, PANDA sits down with a huff. The OWL loops overhead and lands on the railing.
+
+The MOON casts a warm glow—the haunted chase is over.
+
+FADE OUT.
+
+THE END.
+
+VISUAL ANIMATION NOTES:
+
+- EXAGGERATED facial expressions—wide eyes, trembling lips, comedic frowns/pouts.
+- All physical actions—slips, trips, “hide and seek”—should be cartoonishly bold; quick transitions for comedic timing.
+- Ghost movement: floats above ground, loops, waggles arms, makes funny faces (sheet shifts and morphs shape).
+- Use of doors/props as visual gags—kids pop in/out of doors at impossible speeds.
+- Animal companions (PANDA, KOALA, OWL) serve as both obstacles and helpers in frantic choreography.
+- All set objects that are interacted with (BED, CHEST, PAN, SOFA, SLIDING_DOOR) transition between available sprite states.
+- Color palette: clean, saturated colors with bluish tints for night-time; warm moonlight highlights.
+
+END.

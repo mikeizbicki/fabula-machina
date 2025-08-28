@@ -1,0 +1,29 @@
+{
+  "name": "SPACESHIP",
+  "description": "A shiny silver spaceship with a friendly, rounded retro-futuristic aesthetic, standing out as a beacon of adventure and wonder for small children. It feels inviting and magical, evoking curiosity and excitement about outer space. The spaceship inspires a sense of safety and promise for journeys ahead.",
+  "height": 2.2,
+  "alive": false,
+  "body_type": "static",
+  "states": [
+    {
+      "name": "landed",
+      "description": "The spaceship stands firmly on its landing legs with its entry ramp extended down to the ground. The hull catches light, showing off its retro curves and the open, welcoming ramp for child explorers.",
+      "view": "three-quarter"
+    },
+    {
+      "name": "ramp_up",
+      "description": "The spaceship's ramp is closed and flush with the hull, ready for takeoff or flight. Lights near the ramp indicate it is sealed as the ship prepares to depart.",
+      "view": "three-quarter"
+    },
+    {
+      "name": "in_flight",
+      "description": "The spaceship is soaring through open space, landing legs and ramp retracted. Glowing engine lights suggest propulsion, and small details like windows and hull patterns remain visible.",
+      "view": "profile"
+    }
+  ],
+  "default_state": "landed",
+  "voice": {
+    "model": "coral",
+    "instructions": "Give the spaceship occasional soft computer beeps and whirs, friendly and nonthreatening, as sound cues not dialogue."
+  }
+}

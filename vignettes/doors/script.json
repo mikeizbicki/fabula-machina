@@ -29,7 +29,7 @@
         },
         {
             "type": "sound_effect",
-            "position": "on: DOOR",
+            "position": "infront: DOOR",
             "text": "knock. knock."
         },
         {
@@ -109,7 +109,7 @@
         },
         {
             "type": "sound_effect",
-            "position": "on: DOOR",
+            "position": "infront: DOOR",
             "text": "knock. knock."
         },
         {
@@ -161,7 +161,7 @@
         },
         {
             "type": "sound_effect",
-            "position": "on: WINDOW",
+            "position": "infront: WINDOW",
             "text": "knock. knock."
         },
         {

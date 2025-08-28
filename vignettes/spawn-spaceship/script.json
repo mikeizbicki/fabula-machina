@@ -1,0 +1,219 @@
+{
+  "events": [
+    {
+      "type": "reset_scene",
+      "title": "ADVENTURE TO MARS",
+      "scene_config": {
+        "type": "static",
+        "filename": "ADVENTURE_TO_MARS_moon_surface.png",
+        "image_description": "A stark and gray moon surface with soft blue glow from distant Earth in the starry sky at the top-left. The uneven ground scattered with gentle clouds of moon dust is at bottom-center. AURELIA, a joyful 2-year-old girl, is mid-hop near bottom-left, and AARON, an excited 3-year-old boy, is behind her near bottom-center kicking dust. A shiny silver SPACESHIP with a retro-futuristic design and an extended ramp stands prominently at bottom-right. The overall mood is serene and curious in daylight.",
+        "camera_movement": {
+          "type": "pan",
+          "start_position": "top-left",
+          "end_position": "bottom-right"
+        }
+      },
+      "element_positions": [
+        {
+          "name": "AURELIA",
+          "position": "stage-left"
+        },
+        {
+          "name": "AARON",
+          "position": "right: AURELIA"
+        },
+        {
+          "name": "SPACESHIP",
+          "position": "stage-right"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "element": "AURELIA",
+      "text": "Aaron! Look how high I can jump!"
+    },
+    {
+      "type": "movement",
+      "element": "AURELIA",
+      "position": "right: AURELIA"
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "text": "Wow! This is so cool, Aurelia. Let's see who can jump farther!"
+    },
+    {
+      "type": "movement",
+      "element": "AURELIA",
+      "position": "stage-left"
+    },
+    {
+      "type": "movement",
+      "element": "AARON",
+      "position": "right: AURELIA"
+    },
+    {
+      "type": "dialogue",
+      "element": "AURELIA",
+      "text": "Let’s go see the spaceship! Come on!"
+    },
+    {
+      "type": "movement",
+      "element": "AURELIA",
+      "position": "right: SPACESHIP"
+    },
+    {
+      "type": "movement",
+      "element": "AARON",
+      "position": "right: AURELIA"
+    },
+    {
+      "type": "reset_scene",
+      "title": "ADVENTURE TO MARS - SPACESHIP CONTROL ROOM",
+      "scene_config": {
+        "type": "simple-interior",
+        "wall": "scene/background/spaceship-cockpit-wall.png",
+        "outside": "scene/background/spaceship-in-flight.png",
+        "floor": "scene/floor/tile.png"
+      },
+      "element_positions": [
+        {
+          "name": "SPACESHIP",
+          "position": "stage-center"
+        },
+        {
+          "name": "AURELIA",
+          "position": "left: SPACESHIP"
+        },
+        {
+          "name": "AARON",
+          "position": "right: SPACESHIP"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "text": "I'll be the captain! Let’s go somewhere special."
+    },
+    {
+      "type": "dialogue",
+      "element": "AURELIA",
+      "text": "Can we go to Mars, Aaron? I want to see the red planet!"
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "text": "Mars, here we come!"
+    },
+    {
+      "type": "reset_scene",
+      "title": "ADVENTURE TO MARS - SPACE IN FLIGHT",
+      "scene_config": {
+        "type": "simple-exterior",
+        "background": "scene/background/spaceship-in-flight.png"
+      },
+      "element_positions": [
+        {
+          "name": "SPACESHIP",
+          "position": "stage-center"
+        },
+        {
+          "name": "AURELIA",
+          "position": "left: SPACESHIP"
+        },
+        {
+          "name": "AARON",
+          "position": "right: SPACESHIP"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "element": "AURELIA",
+      "text": "Look! I see Mars! It’s so red!"
+    },
+    {
+      "type": "sound_effect",
+      "text": "chime",
+      "position": "infront: AURELIA"
+    },
+    {
+      "type": "reset_scene",
+      "title": "ADVENTURE TO MARS - SPACESHIP APPROACHING MARS",
+      "scene_config": {
+        "type": "simple-interior",
+        "wall": "scene/background/spaceship-cockpit-wall.png",
+        "outside": "scene/background/mars-surface.png",
+        "floor": "scene/floor/tile.png"
+      },
+      "element_positions": [
+        {
+          "name": "SPACESHIP",
+          "position": "stage-center"
+        },
+        {
+          "name": "AURELIA",
+          "position": "left: SPACESHIP"
+        },
+        {
+          "name": "AARON",
+          "position": "right: SPACESHIP"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "text": "Get ready for landing! Hold on!"
+    },
+    {
+      "type": "movement",
+      "element": "AURELIA",
+      "position": "right: ALEX"
+    },
+    {
+      "type": "reset_scene",
+      "title": "ADVENTURE TO MARS - MARS SURFACE",
+      "scene_config": {
+        "type": "simple-exterior",
+        "background": "scene/background/mars-surface.png"
+      },
+      "element_positions": [
+        {
+          "name": "SPACESHIP",
+          "position": "right: AURELIA"
+        },
+        {
+          "name": "AURELIA",
+          "position": "stage-left"
+        },
+        {
+          "name": "AARON",
+          "position": "right: AURELIA"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "element": "AURELIA",
+      "text": "We made it! It’s so different from the moon!"
+    },
+    {
+      "type": "dialogue",
+      "element": "AARON",
+      "text": "Let’s explore! Maybe we’ll find Martians!"
+    },
+    {
+      "type": "movement",
+      "element": "AURELIA",
+      "position": "stage-left"
+    },
+    {
+      "type": "movement",
+      "element": "AARON",
+      "position": "right: AURELIA"
+    }
+  ]
+}

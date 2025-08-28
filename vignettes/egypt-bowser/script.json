@@ -1,0 +1,215 @@
+{
+    "events": [
+        {
+            "type": "reset_scene",
+            "title": "EXT. EGYPTIAN BOWSER'S CASTLE – DAY",
+            "scene_config": {
+                "type": "static",
+                "filename": "EXT-EGYPTIAN-BOWSER-CASTLE-pyramid-castle-river-palms.png",
+                "image_description": "A bright, grand exterior shot in broad daylight. Centered in the scene is a massive, pyramidal castle with BOWSER'S face and golden ankh motifs. Palm trees cluster in the bottom-right and bottom-left corners, lining a blue river that flows from the top-left toward the bottom-right. The desert stretches out from the top-right. The overall mood is regal and slightly menacing, with the castle dominating the center.",
+                "camera_movement": {
+                    "type": "pan",
+                    "start_position": "top-right",
+                    "end_position": "center"
+                }
+            },
+            "element_positions": []
+        },
+        {
+            "type": "reset_scene",
+            "title": "INT. BOWSER'S THRONE ROOM – DAY",
+            "scene_config": {
+                "type": "simple-interior",
+                "wall": "GENERATE NEW IMAGE",
+                "outside": "scene/background/egypt-street.png",
+                "floor": "scene/floor/dirt.png"
+            },
+            "element_positions": [
+                {
+                    "name": "BOWSER",
+                    "position": "stage-center"
+                },
+                {
+                    "name": "KOOPA1",
+                    "position": "left: BOWSER"
+                },
+                {
+                    "name": "KOOPA2",
+                    "position": "right: BOWSER"
+                },
+                {
+                    "name": "PANDA",
+                    "position": "stage-left"
+                },
+                {
+                    "name": "KOALA",
+                    "position": "right: PANDA"
+                },
+                {
+                    "name": "AURELIA",
+                    "position": "right: KOALA"
+                },
+                {
+                    "name": "ISAAC",
+                    "position": "right: AURELIA"
+                },
+                {
+                    "name": "EVAN",
+                    "position": "right: ISAAC"
+                },
+                {
+                    "name": "AARON",
+                    "position": "right: EVAN"
+                }
+            ]
+        },
+        {
+            "type": "dialogue",
+            "element": "KOALA",
+            "text": "More bricks... more bricks..."
+        },
+        {
+            "type": "dialogue",
+            "element": "AURELIA",
+            "text": "My paws are sore."
+        },
+        {
+            "type": "dialogue",
+            "element": "ISAAC",
+            "text": "I'll stack them higher, watch me!"
+        },
+        {
+            "type": "dialogue",
+            "element": "BOWSER",
+            "text": "Work faster, you lazy creatures! The Pharaoh commands it!"
+        },
+        {
+            "type": "sound_effect",
+            "text": "CREAK",
+            "position": "infront: SLIDING_DOOR"
+        },
+        {
+            "type": "interact",
+            "subject": "SLIDING_DOOR",
+            "object": "SLIDING_DOOR",
+            "new_state": "open"
+        },
+        {
+            "type": "spawn_element",
+            "position": "behind: SLIDING_DOOR",
+            "element": "OWL"
+        },
+        {
+            "type": "movement",
+            "element": "OWL",
+            "position": "stage-center"
+        },
+        {
+            "type": "dialogue",
+            "element": "KOOPA1",
+            "target": "KOOPA2",
+            "text": "Who dares disturb Pharaoh?"
+        },
+        {
+            "type": "dialogue",
+            "element": "OWL",
+            "text": "I am MOSES. Let my people go."
+        },
+        {
+            "type": "dialogue",
+            "element": "BOWSER",
+            "text": "These animals belong to me! Why should I listen to an owl?"
+        },
+        {
+            "type": "dialogue",
+            "element": "OWL",
+            "text": "If you won't listen, I have a sign for you."
+        },
+        {
+            "type": "interact",
+            "subject": "OWL",
+            "object": "OWL_SHADOW",
+            "new_state": "snake"
+        },
+        {
+            "type": "sound_effect",
+            "text": "GASP",
+            "position": "infront: AURELIA"
+        },
+        {
+            "type": "dialogue",
+            "element": "KOOPA1",
+            "text": "Magic!"
+        },
+        {
+            "type": "dialogue",
+            "element": "BOWSER",
+            "text": "Hah! That all? Koopa2, show this bird what real magic looks like!"
+        },
+        {
+            "type": "interact",
+            "subject": "KOOPA2",
+            "object": "KOOPA2_HELMET",
+            "new_state": "robot"
+        },
+        {
+            "type": "interact",
+            "subject": "KOOPA2_HELMET_ROBOT",
+            "object": "KOOPA2_HELMET_ROBOT",
+            "new_state": "backflip"
+        },
+        {
+            "type": "dialogue",
+            "element": "KOOPA2",
+            "text": "Beat that!"
+        },
+        {
+            "type": "interact",
+            "subject": "OWL_SHADOW_SNAKE",
+            "object": "KOOPA2_HELMET_ROBOT",
+            "new_state": "eaten"
+        },
+        {
+            "type": "interact",
+            "subject": "OWL_SHADOW_SNAKE",
+            "object": "OWL_SHADOW_SNAKE",
+            "new_state": "cane"
+        },
+        {
+            "type": "dialogue",
+            "element": "BOWSER",
+            "text": "Impressive... but I will not let them go!"
+        },
+        {
+            "type": "dialogue",
+            "element": "OWL",
+            "text": "You will see—the God of the animals is more powerful than the Pharaoh of Egypt."
+        },
+        {
+            "type": "dialogue",
+            "element": "BOWSER",
+            "text": "Guards! Show the owl the way out!"
+        },
+        {
+            "type": "movement",
+            "element": "KOOPA1",
+            "position": "left: OWL"
+        },
+        {
+            "type": "movement",
+            "element": "KOOPA2",
+            "position": "right: OWL"
+        },
+        {
+            "type": "movement",
+            "element": "OWL",
+            "position": "stage-right"
+        },
+        {
+            "type": "dialogue",
+            "element": "AURELIA",
+            "target": "PANDA",
+            "text": "Maybe things will change..."
+        }
+    ]
+}

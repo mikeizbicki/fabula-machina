@@ -1,0 +1,38 @@
+{
+    "scene": {
+        "type": "simple-exterior",
+        "title": "EXT. EGYPTIAN HOUSE - WINDOW VIEW. DAY.",
+        "background": "egypt-street.png"
+    },
+    "elements": [
+        {
+            "name": "KOOPA1",
+            "position": "stage-left"
+        },
+        {
+            "name": "KOOPA2",
+            "position": "right: KOOPA1"
+        },
+        {
+            "name": "KOALA",
+            "position": "right: KOOPA2"
+        }
+    ],
+    "events": [
+        {
+            "type": "dialogue",
+            "element": "KOOPA1",
+            "text": "March faster."
+        },
+        {
+            "type": "dialogue",
+            "element": "KOOPA2",
+            "text": "Work harder."
+        },
+        {
+            "type": "dialogue",
+            "element": "KOALA",
+            "text": "Aaarghh. Life is hard. Bowser is a bad king."
+        }
+    ]
+}
