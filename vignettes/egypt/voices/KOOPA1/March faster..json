@@ -1,5 +1,5 @@
 {
-    "voice": "coral",
-    "input": "March faster.",
-    "instructions": "Voice: Authoritative and commanding, reflecting KOOPA1's role as a strict overseer.\nTone: Firm and urgent, conveying impatience and the need for increased speed.\nDelivery: Short and clipped, with a slight growl to emphasize dominance and control.\nEmotion: No-nonsense and demanding, with an undercurrent of frustration to push others harder."
+  "voice": "coral",
+  "input": "March faster.",
+  "instructions": "Voice: Gruff and authoritative, reflecting a mean and commanding personality. Tone: Impatient and demanding, with a sharp edge that conveys frustration and urgency. Delivery: Short and clipped, with emphasis on 'faster' to drive the order home forcefully. The voice should sound like a tough, no-nonsense soldier or guard used to giving orders and expecting immediate compliance."
 }

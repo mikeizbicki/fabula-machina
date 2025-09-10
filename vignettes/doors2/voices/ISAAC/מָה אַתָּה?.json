@@ -1,5 +1,5 @@
 {
-    "voice": "verse",
-    "input": "מָה אַתָּה?",
-    "instructions": "Voice: Bright and youthful with a clear American/Californian accent, reflecting Isaac's young age and energetic personality.\n\nTone: Curious and slightly bold, as if Isaac is excited and intrigued by the new mysterious presence at the window.\n\nDelivery: Speak with an enthusiastic and slightly daring edge, as Isaac is a spirited 4-year-old who is eager to interact and explore without fear.\n\nPronunciation: Clear and natural Hebrew, with slight American inflection on vowels to maintain character authenticity.\n\nEmotion: Genuine curiosity mixed with a hint of playful bravado, capturing Isaac's fearless and adventurous spirit."
+  "voice": "verse",
+  "input": "מָה אַתָּה?",
+  "instructions": "Voice: Bright and youthful, capturing the innocence and curiosity of a 4-year-old boy with an American/Californian accent.\n\nTone: Curious and slightly surprised, as Isaac encounters something unfamiliar through the window.\n\nDelivery: Clear and eager, with a rising intonation to emphasize the question, reflecting his natural enthusiasm for new discoveries.\n\nEmotion: Wonder and a hint of excitement, as if trying to understand the mysterious visitor outside."
 }

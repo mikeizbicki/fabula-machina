@@ -5,9 +5,9 @@
       "title": "Playroom Creation Adventure",
       "scene_config": {
         "type": "simple-interior",
-        "wall": "assets/playroom_wall.png",
-        "outside": "assets/playroom_window_outside.png",
-        "floor": "assets/playroom_floor.png"
+        "wall": "scene/background/wall.png",
+        "outside": "scene/background/field.png",
+        "floor": "scene/floor/wood.png"
       },
       "element_positions": [
         {
@@ -19,12 +19,12 @@
           "position": "stage-left"
         },
         {
-          "name": "SOFA",
+          "name": "RED_SOFA",
           "position": "stage-right"
         },
         {
           "name": "WINDOW",
-          "position": "behind: CHEST"
+          "position": "behind: RED_SOFA"
         },
         {
           "name": "AURELIA",
@@ -39,25 +39,22 @@
     {
       "type": "dialogue",
       "element": "AURELIA",
-      "target": "AARON",
       "text": "What should we play with first?"
     },
     {
       "type": "dialogue",
       "element": "AARON",
-      "target": "AURELIA",
-      "text": "Let’s find the big, red fire truck!"
+      "text": "Let's find the big, red fire truck!"
     },
     {
       "type": "dialogue",
-      "element": "AURELIA",
-      "target": "AARON",
+      "element": "AARON",
       "text": "I will get the fire truck!"
     },
     {
       "type": "movement",
       "element": "AARON",
-      "position": "stage-center"
+      "position": "infront: CHEST"
     },
     {
       "type": "sound_effect",
@@ -67,44 +64,32 @@
     {
       "type": "spawn_element",
       "element": "FIRE_TRUCK",
+      "position": "behind: CHEST"
+    },
+    {
+      "type": "movement",
+      "element": "FIRE_TRUCK",
       "position": "infront: CHEST"
     },
     {
       "type": "dialogue",
       "element": "AURELIA",
-      "text": "Wow! It’s so shiny!"
-    },
-    {
-      "type": "movement",
-      "element": "AARON",
-      "position": "left: FIRE_TRUCK"
-    },
-    {
-      "type": "dialogue",
-      "element": "AARON",
-      "text": "Vroom vroom!"
-    },
-    {
-      "type": "dialogue",
-      "element": "AURELIA",
-      "text": "Vroom vroom!"
+      "text": "Wow! It's so shiny!"
     },
     {
       "type": "sound_effect",
-      "text": "siren",
+      "text": "vroom",
       "position": "infront: FIRE_TRUCK"
     },
     {
       "type": "dialogue",
       "element": "AARON",
-      "target": "AURELIA",
       "text": "What should we find next?"
     },
     {
       "type": "dialogue",
       "element": "AURELIA",
-      "target": "AARON",
-      "text": "Let’s get the soft koala!"
+      "text": "Let's get the soft koala!"
     },
     {
       "type": "dialogue",
@@ -117,6 +102,23 @@
       "position": "behind: CHEST"
     },
     {
+      "type": "sound_effect",
+      "text": "sparkle",
+      "position": "infront: KOALA"
+    },
+    {
+      "type": "interact",
+      "subject": "AURELIA",
+      "object": "KOALA",
+      "new_state": "cradled"
+    },
+    {
+      "type": "interact",
+      "subject": "AARON",
+      "object": "KOALA",
+      "new_state": "petted"
+    },
+    {
       "type": "dialogue",
       "element": "AURELIA",
       "text": "Koala is sleepy. Shhh..."
@@ -124,19 +126,12 @@
     {
       "type": "dialogue",
       "element": "AARON",
-      "text": "Chewing leaves"
-    },
-    {
-      "type": "dialogue",
-      "element": "AARON",
-      "target": "AURELIA",
       "text": "Okay, last one!"
     },
     {
       "type": "dialogue",
       "element": "AURELIA",
-      "target": "AARON",
-      "text": "Let’s get the spaceship!"
+      "text": "Let's get the spaceship!"
     },
     {
       "type": "dialogue",
@@ -149,26 +144,49 @@
       "position": "behind: CHEST"
     },
     {
-      "type": "dialogue",
-      "element": "AURELIA",
-      "text": "Woah! It’s so cool!"
+      "type": "sound_effect",
+      "text": "beep",
+      "position": "infront: SPACESHIP"
+    },
+    {
+      "type": "movement",
+      "element": "SPACESHIP",
+      "position": "infront: CHEST"
     },
     {
       "type": "dialogue",
       "element": "AURELIA",
-      "target": "AARON",
-      "text": "Let’s fly to the stars together!"
+      "text": "Woah! It's so cool!"
+    },
+    {
+      "type": "movement",
+      "element": "AURELIA",
+      "position": "left: SPACESHIP"
+    },
+    {
+      "type": "movement",
+      "element": "AARON",
+      "position": "right: SPACESHIP"
+    },
+    {
+      "type": "sound_effect",
+      "text": "woosh",
+      "position": "infront: SPACESHIP"
+    },
+    {
+      "type": "dialogue",
+      "element": "AURELIA",
+      "text": "Let's fly to the stars together!"
     },
     {
       "type": "dialogue",
       "element": "AARON",
-      "target": "AURELIA",
-      "text": "Yeah! We’ll go anywhere!"
+      "text": "Yeah! We'll go anywhere!"
     },
     {
       "type": "sound_effect",
-      "text": "beep",
-      "position": "infront: SPACESHIP"
+      "text": "laugh",
+      "position": "infront: AURELIA"
     }
   ]
 }

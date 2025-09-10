@@ -1,111 +1,116 @@
 {
-    "events": [
-        {
-            "type": "reset_scene",
-            "title": "EGYPT.",
-            "scene_config": {
-                "type": "static",
-                "filename": "EGYPT-pyramids-nile-city.png",
-                "image_description": "A widescreen shot of Egypt showing the pyramids at the top-left, the Nile River winding from top-right to bottom-center, and a large bustling city located at the bottom-right. There are boats on the river, some palm trees in the center, and camels walking near the bottom-left. The desert fills the background, giving an arid mood, and the light is bright, making the colors vibrant.",
-                "camera_movement": {
-                    "type": "zoom-out",
-                    "start_position": "top-left",
-                    "end_position": "center"
-                }
-            },
-            "element_positions": []
-        },
-        {
-            "type": "dialogue",
-            "element": "OWL",
-            "text": "This is Egypt. Egypt is a large country in the desert."
-        },
-        {
-            "type": "reset_scene",
-            "title": "INT. EGYPTIAN HOUSE. DAY.",
-            "scene_config": {
-                "type": "simple-interior",
-                "wall": "scene/background/egypt-house-wall.png",
-                "outside": "scene/background/egypt-street.png",
-                "floor": "scene/floor/dirt.png"
-            },
-            "element_positions": [
-                {
-                    "name": "PANDA",
-                    "position": "stage-left"
-                },
-                {
-                    "name": "OWL",
-                    "position": "right: PANDA"
-                }
-            ]
-        },
-        {
-            "type": "dialogue",
-            "element": "OWL",
-            "text": "This is my house. I live here with PANDA. We are slaves to the evil king BOWSER."
-        },
-        {
-            "type": "reset_scene",
-            "title": "EXT. EGYPTIAN HOUSE - WINDOW VIEW. DAY.",
-            "scene_config": {
-                "type": "simple-exterior",
-                "background": "scene/background/egypt-street.png"
-            },
-            "element_positions": [
-                {
-                    "name": "KOOPA1",
-                    "position": "stage-left"
-                },
-                {
-                    "name": "KOOPA2",
-                    "position": "right: KOOPA1"
-                },
-                {
-                    "name": "KOALA",
-                    "position": "stage-center"
-                }
-            ]
-        },
-        {
-            "type": "dialogue",
-            "element": "KOOPA1",
-            "text": "March faster."
-        },
-        {
-            "type": "dialogue",
-            "element": "KOOPA2",
-            "text": "Work harder."
-        },
-        {
-            "type": "dialogue",
-            "element": "KOALA",
-            "text": "Aaarghh. Life is hard. Bowser is a bad king."
-        },
-        {
-            "type": "reset_scene",
-            "title": "INT. EGYPTIAN HOUSE. DAY.",
-            "scene_config": {
-                "type": "simple-interior",
-                "wall": "scene/background/egypt-house-wall.png",
-                "outside": "scene/background/egypt-street.png",
-                "floor": "scene/floor/dirt.png"
-            },
-            "element_positions": [
-                {
-                    "name": "PANDA",
-                    "position": "stage-left"
-                },
-                {
-                    "name": "OWL",
-                    "position": "right: PANDA"
-                }
-            ]
-        },
-        {
-            "type": "dialogue",
-            "element": "OWL",
-            "text": "We need to escape."
+  "events": [
+    {
+      "type": "reset_scene",
+      "title": "EGYPT.",
+      "scene_config": {
+        "type": "static",
+        "filename": "EGYPT-pyramids-nile.png",
+        "image_description": "A widescreen daytime view of Egypt showing the Nile, pyramids, and a bustling city. The large city occupies the top-left of the frame with clustered buildings and streets visible. The Nile runs across the bottom-left, reflecting sunlight with a narrow strip of riverbank toward the center. The pyramids rise on the top-right as distant triangular silhouettes. The surrounding desert fills the center and bottom-right, with a few camels visible at the bottom-right.",
+        "camera_movement": {
+          "type": "pan",
+          "start_position": "top-left",
+          "end_position": "top-right"
         }
-    ]
+      },
+      "element_positions": [
+        {
+          "name": "OWL",
+          "position": "stage-left"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "element": "OWL",
+      "text": "This is Egypt. Egypt is a large country in the desert."
+    },
+    {
+      "type": "reset_scene",
+      "title": "INT. EGYPTIAN HOUSE. DAY.",
+      "scene_config": {
+        "type": "simple-interior",
+        "wall": "scene/background/egypt-house-wall.png",
+        "outside": "scene/background/egypt-street.png",
+        "floor": "scene/floor/dirt.png"
+      },
+      "element_positions": [
+        {
+          "name": "OWL",
+          "position": "stage-left"
+        },
+        {
+          "name": "PANDA",
+          "position": "stage-right"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "element": "OWL",
+      "text": "This is my house. I live here with PANDA. We are slaves to the evil king BOWSER."
+    },
+    {
+      "type": "reset_scene",
+      "title": "EXT. EGYPTIAN HOUSE - WINDOW VIEW. DAY.",
+      "scene_config": {
+        "type": "simple-exterior",
+        "background": "scene/background/egypt-street.png"
+      },
+      "element_positions": [
+        {
+          "name": "KOOPA1",
+          "position": "stage-left"
+        },
+        {
+          "name": "KOOPA2",
+          "position": "stage-right"
+        },
+        {
+          "name": "KOALA",
+          "position": "stage-center"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "element": "KOOPA1",
+      "text": "March faster."
+    },
+    {
+      "type": "dialogue",
+      "element": "KOOPA2",
+      "text": "Work harder."
+    },
+    {
+      "type": "dialogue",
+      "element": "KOALA",
+      "text": "Aaarghh. Life is hard. Bowser is a bad king."
+    },
+    {
+      "type": "reset_scene",
+      "title": "INT. EGYPTIAN HOUSE. DAY.",
+      "scene_config": {
+        "type": "simple-interior",
+        "wall": "scene/background/egypt-house-wall.png",
+        "outside": "scene/background/egypt-street.png",
+        "floor": "scene/floor/dirt.png"
+      },
+      "element_positions": [
+        {
+          "name": "OWL",
+          "position": "stage-left"
+        },
+        {
+          "name": "PANDA",
+          "position": "stage-right"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "element": "OWL",
+      "text": "We need to escape."
+    }
+  ]
 }

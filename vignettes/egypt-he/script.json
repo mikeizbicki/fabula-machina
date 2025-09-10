@@ -1,0 +1,110 @@
+{
+  "events": [
+    {
+      "type": "reset_scene",
+      "title": "EGYPT.",
+      "scene_config": {
+        "type": "static",
+        "filename": "EGYPT - pyramids nile city.png",
+        "image_description": "A widescreen panoramic view of ancient Egypt at daytime showing the Nile River flowing across the center of the image, the pyramids clustered in the bottom-right, and a large bustling city with many small buildings in the top-left. In the bottom-left there is a busy riverside market with small boats on the Nile and people gathered near the water, and in the top-right distant desert dunes and a bright sun near the horizon. The overall mood is expansive and historical, with clear daylight and warm tones.",
+        "camera_movement": {
+          "type": "pan",
+          "start_position": "top-left",
+          "end_position": "center"
+        }
+      }
+    },
+    {
+      "type": "dialogue",
+      "element": "OWL",
+      "text": "זֹאת מִצְרָֽיִם׃ מִצְרַ֫יִם אֶ֫רֶץ גְּדוֹלָה בַּמִּדְבָּֽר׃"
+    },
+    {
+      "type": "reset_scene",
+      "title": "INT. EGYPTIAN HOUSE. DAY.",
+      "scene_config": {
+        "type": "simple-interior",
+        "wall": "scene/background/egypt-house-wall.png",
+        "outside": "scene/background/egypt-street.png",
+        "floor": "scene/floor/dirt.png"
+      },
+      "element_positions": [
+        {
+          "name": "OWL",
+          "position": "stage-center"
+        },
+        {
+          "name": "PANDA",
+          "position": "stage-right"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "element": "OWL",
+      "text": "זֶה בֵּיתִֽי׃ אֲנִי יֹשֵׁב פֹּה עִם פַּנְדָּֽא׃ אֲנַ֫חְנוּ עֲבָדִים לַמֶּ֫לֶךְ הָרָע בָּאוֹסֵֽר׃"
+    },
+    {
+      "type": "reset_scene",
+      "title": "EXT. EGYPTIAN HOUSE - WINDOW VIEW. DAY.",
+      "scene_config": {
+        "type": "simple-exterior",
+        "background": "scene/background/egypt-street.png"
+      },
+      "element_positions": [
+        {
+          "name": "KOOPA1",
+          "position": "stage-left"
+        },
+        {
+          "name": "KOOPA2",
+          "position": "stage-right"
+        },
+        {
+          "name": "KOALA",
+          "position": "stage-center"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "element": "KOOPA1",
+      "text": "לְכוּ מַהֵֽר׃"
+    },
+    {
+      "type": "dialogue",
+      "element": "KOOPA2",
+      "text": "עִבְדוּ קָשֶֽׁה׃"
+    },
+    {
+      "type": "dialogue",
+      "element": "KOALA",
+      "text": "אוֹיָֽה׃ הַחַיִּים קָשִֽׁים׃ בָּאוֹסֵֽר מֶ֫לֶךְ רָֽע׃"
+    },
+    {
+      "type": "reset_scene",
+      "title": "INT. EGYPTIAN HOUSE. DAY.",
+      "scene_config": {
+        "type": "simple-interior",
+        "wall": "scene/background/egypt-house-wall.png",
+        "outside": "scene/background/egypt-street.png",
+        "floor": "scene/floor/dirt.png"
+      },
+      "element_positions": [
+        {
+          "name": "OWL",
+          "position": "stage-center"
+        },
+        {
+          "name": "PANDA",
+          "position": "stage-right"
+        }
+      ]
+    },
+    {
+      "type": "dialogue",
+      "element": "OWL",
+      "text": "אָנוּ צְרִיכִים לִבְרֹֽחַ׃"
+    }
+  ]
+}

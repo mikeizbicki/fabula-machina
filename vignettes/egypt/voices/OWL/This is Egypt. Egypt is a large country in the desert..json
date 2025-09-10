@@ -1,5 +1,5 @@
 {
-    "voice": "coral",
-    "input": "This is Egypt. Egypt is a large country in the desert.",
-    "instructions": "Voice: Warm, clear, and friendly, reflecting the character's nature as a knowledgeable and approachable guide. Tone: Informative and calm, conveying a sense of wonder about Egypt and its vast desert landscape. Delivery: Steady, with a slight emphasis on the word 'Egypt' to highlight its importance. Pronunciation: Clear and articulate, with a moderate pace that allows the listener to absorb the information easily. Emotion: Enthusiastic yet composed, inspiring curiosity about the setting without overwhelming the listener."
+  "voice": "coral",
+  "input": "This is Egypt. Egypt is a large country in the desert.",
+  "instructions": "Voice: Warm and friendly with a clear, gentle tone reflecting OWL's nature as a cheerful guide. Delivery: Calm and steady, inviting curiosity and interest about the place being described. Emphasize 'Egypt' with a slight pause afterward to let the listener absorb the introduction. Tone: Informative and reassuring, as if providing an educational yet engaging introduction to a new and fascinating locale. Pronunciation: Clear and deliberate to emphasize the importance of the setting."
 }

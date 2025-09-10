@@ -1,5 +1,5 @@
 {
-    "voice": "onyx",
-    "input": "מִי בַּדֶּלֶת? אֲנִי אֶפְתַּח אֶת הַדֶּלֶת.",
-    "instructions": "Voice: Soft and clear with an American/Californian accent suitable for a 3-year-old boy.\nTone: Curious and slightly cautious, reflecting a child's natural curiosity when hearing a knock on the door.\nDelivery: Gentle and tentative at first with a slight rising intonation on the question, followed by a more confident and warm invitation as he offers to open the door.\nEmotion: Excitement mixed with a bit of innocence; keep the delivery warm and inviting.\nPronunciation: Clear Hebrew articulation, attention to the phrasing, and natural pauses after the question before the statement."
+  "voice": "onyx",
+  "input": "מִי בַּדֶּלֶת? אֲנִי אֶפְתַּח אֶת הַדֶּלֶת.",
+  "instructions": "Voice: Soft and youthful, reflecting Aaron's tender age of three years. Delivery: Curious and slightly excited, as if he hears someone at the door and wants to see who it is. Tone: Warm and gentle with a touch of eagerness. Emphasize the question naturally and then express the intention to open the door clearly but sweetly. Pronunciation: Clear with a natural American/Californian accent, maintaining a childlike innocence."
 }

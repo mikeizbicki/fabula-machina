@@ -1,5 +1,5 @@
 {
-    "voice": "onyx",
-    "input": "יִצְחָק, הַדֶּלֶת פְּתוּחָה. סְגֹר אֶת הַדֶּלֶת בְּבַקָּשָׁה.",
-    "instructions": "Voice: Gentle and soft-spoken with a clear American/Californian accent, fitting a 3-year-old boy. \nTone: Polite and slightly firm, as Aaron is calmly reminding Isaac to close the door. \nDelivery: Steady and simple, appropriate for a young child learning manners and rules, with a touch of earnestness and care. \nEmotion: Slightly serious, but warm and kind, conveying responsibility without being stern or harsh."
+  "voice": "onyx",
+  "input": "יִצְחָק, הַדֶּלֶת פְּתוּחָה. סְגֹר אֶת הַדֶּלֶת בְּבַקָּשָׁה.",
+  "instructions": "Voice: Young child with a soft American/Californian accent, reflecting Aaron's age of 3 years old.\nTone: Polite but firm, as Aaron is reminding Isaac to close the door. He should sound caring and responsible, showing a gentle leadership in his speech.\nDelivery: Calm and clear, with a slight sense of urgency but not alarmed.\nEmotion: Kind and thoughtful, indicating he wants Isaac to be careful and follow his request properly.\nPronunciation: Clear enunciation of each word, with a natural childlike sweetness."
 }

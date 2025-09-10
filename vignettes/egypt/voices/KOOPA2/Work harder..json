@@ -1,5 +1,5 @@
 {
-    "voice": "coral",
-    "input": "Work harder.",
-    "instructions": "Voice: Firm and commanding, reflecting the character's role as an enforcer under King Bowser. \nTone: Stern and no-nonsense, with a slight edge of impatience to convey the pressure on the slaves.\nDelivery: Short and clipped, emphasizing the urgency and strictness of the command.\nEmotion: Authoritative and unyielding, showing no sympathy or softness."
+  "voice": "coral",
+  "input": "Work harder.",
+  "instructions": "Voice: Firm and commanding, with a sharp and authoritative tone that reflects KOOPA2's mean and strict personality.\nTone: Stern and impatient, as KOOPA2 is pushing others to increase their effort under harsh conditions.\nDelivery: Short, clipped, and forceful, emphasizing the urgency and demand in the phrase.\nEmotion: No-nonsense and strict, conveying a sense of pressure and control without warmth."
 }

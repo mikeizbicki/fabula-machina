@@ -1,5 +1,5 @@
 {
-    "voice": "coral",
-    "input": "אֲנִי יַנְשׁוּף.",
-    "instructions": "Voice: Warm and friendly, matching the character's description as a friendly barn owl.\nTone: Calm and gentle, conveying a sense of peacefulness and trustworthiness.\nDelivery: Clear and steady with a slight softness, as if introducing oneself politely.\nEmotion: Welcoming and sincere, making the listener feel at ease.\nPronunciation: Precise Hebrew articulation, with a natural flow and slight emphasis on each word to convey identity and presence."
+  "voice": "sage",
+  "input": "אֲנִי יַנְשׁוּף.",
+  "instructions": "Voice: Calm, wise, and gentle with a soothing timbre reflecting the character of a friendly barn owl.\nTone: Warm and reassuring, conveying a sense of quiet confidence and peaceful presence.\nDelivery: Steady and measured, with clear enunciation and a slight softness to evoke the nocturnal nature of an owl.\nEmotion: Friendly and welcoming, as if the owl is calmly introducing itself to new acquaintances."
 }

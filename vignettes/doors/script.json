@@ -22,6 +22,30 @@
     ],
     "events": [
         {
+          "type": "reset_scene",
+          "title": "INT. HOUSE-LIVING ROOM - DAY",
+          "scene_config": {
+            "type": "simple-interior",
+            "wall": "scene/background/wall.png",
+            "outside": "scene/background/field.png",
+            "floor": "scene/floor/carpet.png"
+          },
+          "element_positions": [
+            {
+              "name": "AARON",
+              "position": "stage-center"
+            },
+            {
+              "name": "DOOR",
+              "position": "stage-left"
+            },
+            {
+              "name": "WINDOW",
+              "position": "right: DOOR"
+            }
+          ]
+        },
+        {
             "type": "dialogue",
             "element": "AARON",
             "text": "שָׁלוֹם. שְׁמִי אַהֲרֹן.",

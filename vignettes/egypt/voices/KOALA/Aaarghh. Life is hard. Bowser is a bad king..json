@@ -1,5 +1,5 @@
 {
-    "voice": "coral",
-    "input": "Aaarghh. Life is hard. Bowser is a bad king.",
-    "instructions": "Voice: Slightly weary and defeated, but with a youthful and innocent quality. Delivery: Start with a frustrated groan ('Aaarghh') that conveys exhaustion and despair, then slow down slightly for the following sentences to emphasize the hardship and injustice of the situation. Tone: Somber and resigned, reflecting the character's difficult circumstances under Bowser's rule. Emotion: Mixture of frustration and sadness, but still retaining a hint of hopefulness beneath the surface."
+  "voice": "coral",
+  "input": "Aaarghh. Life is hard. Bowser is a bad king.",
+  "instructions": "Voice: Gentle and weary, matching the character's friendly koala nature. Tone: Frustrated and tired, expressing the hardship the character is facing. Delivery: Slow and drawn-out with a sigh at the start to emphasize exasperation. Emotion: A mix of resignation and mild anger toward the unfair situation with Bowser. Pronunciation: Clear and soft, with emphasis on 'Aaarghh' to show the character's struggle and 'bad king' to underline the negative opinion."
 }

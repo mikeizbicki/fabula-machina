@@ -94,7 +94,10 @@
     #ls vignettes
 
 "vignettes/$NAME/script.json":
-  model: openai/gpt-4.1-mini
+  #model: openai/gpt-4.1-mini
+  #model: openai/gpt-4.1
+  model: openai/gpt-5-mini
+  #model: openai/gpt-5
     #model: anthropic/claude-sonnet-4-0
   prompt: Convert the fountain script into the provided JSON schema.
   schema_file: script.json-schema
@@ -103,9 +106,9 @@
     - target: elements/$ELEMENT/sprite.json
       include: true
     - target: scene/floor/$FLOOR.json
-      include: false
+      include: true
     - target: scene/background/$BACKGROUND.json
-      include: false
+      include: true
 
       #postreqs:
       #- vignettes/$NAME/script.json--elements.jsonl

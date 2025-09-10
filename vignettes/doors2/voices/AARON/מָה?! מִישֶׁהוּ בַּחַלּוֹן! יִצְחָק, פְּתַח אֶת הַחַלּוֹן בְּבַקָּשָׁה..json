@@ -1,5 +1,5 @@
 {
-    "voice": "onyx",
-    "input": "מָה?! מִישֶׁהוּ בַּחַלּוֹן! יִצְחָק, פְּתַח אֶת הַחַלּוֹן בְּבַקָּשָׁה.",
-    "instructions": "Voice: Young boy with an American/Californian accent, reflecting Aaron's character. \nTone: Startled and urgent, with surprise and a hint of alarm upon noticing someone at the window. \nDelivery: The first word 'מָה?!' should be exclaimed sharply with a rising intonation conveying surprise. Follow quickly with the second sentence urgently but clearly. \nEmotion: Excited and slightly alarmed, but still maintaining the soft, youthful quality appropriate for a 3-year-old. \nPace: Moderate with emphasis on 'מִישֶׁהוּ' and 'חַלּוֹן' to highlight the unexpected presence. \nPronunciation: Clear Hebrew articulation with natural childlike inflections."
+  "voice": "onyx",
+  "input": "מָה?! מִישֶׁהוּ בַּחַלּוֹן! יִצְחָק, פְּתַח אֶת הַחַלּוֹן בְּבַקָּשָׁה.",
+  "instructions": "Delivery: Start with a sudden, surprised exclamation to convey shock and urgency. Tone rises sharply at the beginning to reflect alarm. When calling out to Yitzhak, the voice should shift to a commanding, yet slightly anxious tone, as Aaron urgently requests help. Voice should be young, clear, and expressive, keeping the character's youthful and excited personality, but also showing a hint of concern. Use a slightly higher pitch with quick pacing to emphasize the surprise and the immediacy of the situation."
 }
