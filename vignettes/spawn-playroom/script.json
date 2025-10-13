@@ -19,12 +19,12 @@
           "position": "stage-left"
         },
         {
-          "name": "RED_SOFA",
+          "name": "SOFA",
           "position": "stage-right"
         },
         {
           "name": "WINDOW",
-          "position": "behind: RED_SOFA"
+          "position": "behind: SOFA"
         },
         {
           "name": "AURELIA",
