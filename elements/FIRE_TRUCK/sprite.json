@@ -1,7 +1,7 @@
 {
   "name": "FIRE_TRUCK",
   "description": "A bright red toy fire truck with cheerful, bold shapes and friendly features, including a shiny silver ladder. Its design is both dynamic and robust, signaling excitement and safety. The fire truck feels heroic and adventurous, sparking joy and a sense of action in young viewers.",
-  "height": 0.22,
+  "height": 0.35,
   "alive": false,
   "body_type": "dynamic",
   "states": [

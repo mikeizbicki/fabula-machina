@@ -211,6 +211,7 @@ _disable:
     You are creating instructions for the voice actor of the character $CHARACTER in the script below. The text that should be acted out is
     > $TEXT
   schema_file: voice.json-schema
+  auto_rebuild: False
   dependencies:
     vignettes/$NAME/script.json
     elements/$CHARACTER/sprite.json
@@ -224,6 +225,7 @@ _disable:
 
 "vignettes/$NAME/voices/$CHARACTER/$TEXT.wav":
   prompt:
+  auto_rebuild: False
   raw_data:
     vignettes/$NAME/voices/$CHARACTER/$TEXT.json
   dependencies:

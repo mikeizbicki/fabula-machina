@@ -1,6 +1,7 @@
 {
     "height": 2,
     "default_state": "idle",
+    "default_depth": -1,
     "description": "a simple bed with a wooden frame; it has a mattress, pillow and blankets; it is being viewed from the side, so all that is visible is a wooden frame post on the left and right, a wooden beam connecting the posts, and a rectanglular area for the mattrss/pillow/blanket ontop of the beam; the top of the mattress and the front/back of the frame are not visible",
     "states": [
         { 
